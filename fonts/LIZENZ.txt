@@ -1,0 +1,5 @@
+caveat.woff2: Schrift "Caveat" von Pablo Impallari (Impallari Type),
+geladen am 2026-12-19 von Google Fonts (nur der Latin-Teil).
+Lizenz: SIL Open Font License 1.1 (kostenlos, auch kommerziell, Weitergabe erlaubt)
+https://openfontlicense.org
+Lokal eingebunden statt über Google-Server, damit Besucher keine Daten an Google senden.

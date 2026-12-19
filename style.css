@@ -6,6 +6,8 @@
   --line: rgba(236, 223, 191, .55);
   --serif: Georgia, "Times New Roman", serif;
 }
+/* Handschrift für die Tabs, lokal eingebunden (keine Google-Server), Lizenz: fonts/LIZENZ.txt */
+@font-face { font-family: "Caveat"; src: url("fonts/caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--night); }
 body { background: transparent; color: var(--cream); font-family: var(--serif); overflow-x: hidden; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
@@ -43,20 +45,38 @@ a { color: inherit; text-decoration: none; }
 nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 28px; padding: 14px 6vw;
   background: rgba(12, 11, 9, .82); backdrop-filter: blur(6px); border-bottom: 2px solid var(--cream); }
 .logo { display: flex; align-items: center; gap: 8px; font-size: 34px; padding-right: 22px; border-right: 2px solid var(--cream); }
-.logo span { border-bottom: 2px solid var(--green); line-height: 1; padding-bottom: 2px; }
-.logo svg { width: 18px; height: 18px; }
+/* Logo = rexis Unterschrift; der Stern ist ein eigenes Bild an seiner Originalstelle (für Dreh- und Dive-Animation) */
+.sig { position: relative; display: block; height: 58px; margin: -6px 0 -6px; }
+.sig-text { display: block; height: 100%; width: auto; filter: drop-shadow(0 0 .4px var(--cream)) drop-shadow(0 1px 6px rgba(0,0,0,.6)); }
+.sig-stern { position: absolute; left: 78%; top: 10.2%; width: 22%; height: auto; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* Wandernde Pille unter dem aktuellen Tab (Position setzt nav.js) */
+.nav-pill { position: absolute; bottom: 7px; left: 0; width: 0; height: 5px; border-radius: 999px; background: var(--green-light);
+  box-shadow: 0 0 10px rgba(127,162,135,.55); pointer-events: none; opacity: 0;
+  transition: transform .55s cubic-bezier(.3, 1.35, .5, 1), width .55s cubic-bezier(.3, 1.35, .5, 1), opacity .3s; }
+.nav-pill.an { opacity: 1; }
+.nav-pill svg { position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; color: var(--cream);
+  filter: drop-shadow(0 0 4px rgba(236,223,191,.8)); transition: transform .55s cubic-bezier(.3, 1.35, .5, 1); }
+@media (prefers-reduced-motion: reduce) { .nav-pill, .nav-pill svg { transition: none; } }
+/* Logo führt zur Startseite: beim Drüberfahren dreht sich der Stern der Unterschrift */
+.logo:hover .sig-stern { transform: rotate(72deg) scale(1.3); }
 nav .links { display: flex; gap: 26px; font-size: 19px; flex-wrap: wrap; }
 nav .links { align-items: center; }
 nav .links a { font-style: italic; opacity: .9; display: inline-block; transform-origin: center bottom;
   transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), color .2s; }
 /* Wort unter der Maus ploppt größer auf, wie im Schul-Design */
 nav .links a:hover { color: var(--green-light); transform: scale(1.3); }
-nav .links a.aktiv { color: var(--green-light); }
+/* Aktueller Tab: größer und grün, die anderen bleiben klein */
+nav .links a { font-family: "Caveat", var(--serif); font-style: normal; font-weight: 500; font-size: 22px; letter-spacing: .01em; }
+nav .links a.aktiv { color: var(--ink); background: var(--green-light); text-shadow: none; font-weight: 700; font-size: 33px;
+  line-height: 1.1; padding: 0 14px 2px; border-radius: 999px; box-shadow: 0 0 14px rgba(127,162,135,.45); }
+nav .links a.aktiv:hover { color: var(--ink); }
 .status { margin-left: auto; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px;
   border: 1px solid var(--green-light); border-radius: 999px; color: var(--green-light); white-space: nowrap; }
 .status::before { content: "●"; margin-right: 6px; }
 
 @media (max-width: 700px) {
-  nav { gap: 16px; } .logo { font-size: 28px; padding-right: 14px; }
+  nav { gap: 16px; } .logo { font-size: 28px; padding-right: 14px; } .sig { height: 42px; }
   nav .links { gap: 14px; font-size: 16px; } .status { display: none; }
+  nav .links a { font-size: 19px; } nav .links a.aktiv { font-size: 25px; padding: 0 10px 2px; }
 }

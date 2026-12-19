@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rexi ✦ prices</title>
+<meta name="description" content="rexi's commission prices: icons, halfbodies, fullbodies, reference sheets and stickers.">
+<link rel="stylesheet" href="style.css">
+<style>
+main { position: relative; z-index: 1; padding: 6vh 6vw 10vh; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: clamp(36px, 4.6vw, 60px); font-style: italic; font-weight: 700; line-height: 1.1; }
+h1 em { color: var(--green); }
+.sub { margin-top: 12px; color: var(--cream-dim); font-size: 18px; line-height: 1.5; max-width: 640px; }
+h2 { display: flex; align-items: center; gap: 14px; font-size: 28px; font-style: italic; font-weight: 700; margin-top: 56px; }
+h2::after { content: ""; flex: 1; height: 2px; background: var(--cream); opacity: .35; }
+
+/* Variante A: gestaffelte Karten mit Beispielbild */
+.staffel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: end; margin-top: 22px; }
+.special { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 20px; align-items: end; }
+.card { border: 1.5px solid rgba(236,223,191,.35); border-radius: 20px; padding: 14px 14px 18px;
+  background: linear-gradient(180deg, rgba(236,223,191,.06), rgba(12,11,9,.6)); display: grid; gap: 12px;
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), border-color .2s; }
+.card:hover { transform: translateY(-5px); border-color: var(--cream); }
+.bild { border-radius: 14px; overflow: hidden; background: rgba(236,223,191,.07); border: 1.5px dashed rgba(236,223,191,.25);
+  display: grid; place-items: center; color: var(--cream-dim); font-style: italic; font-size: 14px; text-align: center; }
+.bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bild.hat { border: 0; }
+.bild svg { width: 26px; height: 26px; display: block; margin: 0 auto 6px; opacity: .7; }
+.k-icon .bild { aspect-ratio: 1 / 1; }
+.k-half .bild { aspect-ratio: 5 / 6; }
+.k-full .bild { aspect-ratio: 2 / 3; }
+.k-ref .bild { aspect-ratio: 16 / 9; }
+.k-sticker .bild { aspect-ratio: 1 / 1; }
+.kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.name { font-size: 22px; font-style: italic; font-weight: 700; }
+.preis { font-size: 20px; color: var(--green-light); white-space: nowrap; }
+.info { color: var(--cream-dim); font-size: 15px; line-height: 1.45; }
+
+/* Extras */
+.extras { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.chip { border: 1px solid rgba(236,223,191,.4); border-radius: 999px; padding: 8px 16px; font-size: 16px; background: rgba(12,11,9,.5); }
+.chip b { color: var(--green-light); font-weight: normal; margin-left: 6px; }
+
+/* Hinweis + Knopf */
+.hinweis { margin-top: 44px; border: 1.5px solid var(--green-light); border-radius: 20px; padding: 22px 26px;
+  background: rgba(12,11,9,.6); display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.hinweis p { font-size: 18px; line-height: 1.55; max-width: 620px; }
+.hinweis p i { color: var(--cream-dim); }
+.knopf { display: inline-block; background: var(--cream); color: var(--ink); text-shadow: none; border-radius: 999px; padding: 12px 24px;
+  font-size: 18px; font-style: italic; white-space: nowrap; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), background .2s; }
+.knopf:hover { transform: scale(1.08); background: var(--green-light); }
+
+/* Variante B: kompakte Liste */
+.liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 22px; }
+.gruppe { border: 1.5px solid rgba(236,223,191,.25); border-radius: 18px; padding: 8px 20px 12px; background: rgba(12,11,9,.55); }
+.gruppe h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream-dim); font-weight: normal; padding: 10px 0 6px; }
+.zeile { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(236,223,191,.15); font-size: 17px; }
+.zeile span:last-child { color: var(--green-light); white-space: nowrap; }
+
+footer { position: relative; z-index: 1; text-align: center; color: var(--cream-dim); font-style: italic; padding: 0 6vw 40px; font-size: 15px; }
+footer a { text-decoration: underline; text-decoration-color: var(--green); }
+
+@media (max-width: 700px) {
+  .staffel { grid-template-columns: 1fr 1fr; }
+  .staffel .k-full { grid-column: span 2; }
+  .k-full .bild { aspect-ratio: 16 / 10; }
+  .special { grid-template-columns: 1fr; }
+  .name { font-size: 19px; } .preis { font-size: 17px; }
+  .hinweis { padding: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+
+<nav>
+  <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
+  <div class="links">
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#commissions">Commissions</a>
+    <a class="aktiv" href="prices.html">Prices</a>
+    <a href="queue.html">Queue</a>
+    <a href="https://x.com/rexileinn" target="_blank" rel="noopener">Contact</a>
+  </div>
+  <span class="status">Commissions open</span>
+</nav>
+
+<main>
+  <h1>Commission <em>prices</em></h1>
+  <p class="sub">Every piece is drawn just for you ✦ These are starting prices, the final price depends on your idea.</p>
+
+  <h2>Characters</h2>
+  <div class="staffel" id="staffel"></div>
+  <div class="special" id="special"></div>
+
+  <h2>Extras</h2>
+  <div class="extras" id="extras"></div>
+
+  <div class="hinweis">
+    <p>Not sure what fits your idea? No worries! <i>The exact price always depends on what you have in mind, so let's just talk about it. I'll tell you the price before anything starts, no surprises ✦</i></p>
+    <!-- Sobald das Tally-Formular veröffentlicht ist, hier dessen Link eintragen -->
+    <a class="knopf" href="https://x.com/rexileinn" target="_blank" rel="noopener">Request a commission ✦</a>
+  </div>
+
+  <h2>At a glance</h2>
+  <div class="liste" id="liste"></div>
+</main>
+
+<footer>Questions? Message me on <a href="https://x.com/rexileinn" target="_blank" rel="noopener">X</a>, <a href="https://discord.com/users/650438038656385034" target="_blank" rel="noopener">Discord</a> or <a href="https://t.me/rexilein" target="_blank" rel="noopener">Telegram</a> ✦</footer>
+
+<script>
+/* ===== Hier Preise und Bilder eintragen =====
+   preis: z. B. "40 – 55 €" (leer lassen = "Price soon")
+   bild:  z. B. "bilder/preise/halfbody.webp" (leer lassen = Platzhalter) */
+const ARTEN = [
+  { id: 'icon',    name: 'Icon / Headshot', preis: '', bild: '', info: 'Head and shoulders, perfect for profile pictures.', gruppe: 'Characters' },
+  { id: 'half',    name: 'Halfbody',        preis: '', bild: '', info: 'From the head down to the waist.',                  gruppe: 'Characters' },
+  { id: 'full',    name: 'Fullbody',        preis: '', bild: '', info: 'Your whole character, head to toe.',                gruppe: 'Characters' },
+  { id: 'ref',     name: 'Reference Sheet', preis: '', bild: '', info: 'Front and back view plus details, colors and notes.', gruppe: 'Specials' },
+  { id: 'sticker', name: 'Sticker',         preis: '', bild: '', info: 'Cute chibi style with a white outline.',            gruppe: 'Specials' }
+];
+const EXTRAS = [
+  { name: 'Extra character',     preis: '' },
+  { name: 'Simple background',   preis: '' },
+  { name: 'Detailed background', preis: '' }
+];
+/* ============================================ */
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const STERN = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
+const preis = p => p ? esc(p) : 'Price soon';
+
+function karte(a) {
+  const bild = a.bild
+    ? `<div class="bild hat"><img src="${esc(a.bild)}" alt="Example ${esc(a.name)} by rexi" loading="lazy"></div>`
+    : `<div class="bild"><div>${STERN}Example coming soon</div></div>`;
+  return `<div class="card k-${a.id}">${bild}<div class="kopf"><span class="name">${esc(a.name)}</span><span class="preis">${preis(a.preis)}</span></div><p class="info">${esc(a.info)}</p></div>`;
+}
+document.getElementById('staffel').innerHTML = ARTEN.filter(a => a.gruppe === 'Characters').map(karte).join('');
+document.getElementById('special').innerHTML = ARTEN.filter(a => a.gruppe === 'Specials').map(karte).join('');
+document.getElementById('extras').innerHTML = EXTRAS.map(e => `<span class="chip">+ ${esc(e.name)}<b>${preis(e.preis)}</b></span>`).join('');
+
+const zeilen = l => l.map(x => `<div class="zeile"><span>${esc(x.name)}</span><span>${preis(x.preis)}</span></div>`).join('');
+document.getElementById('liste').innerHTML =
+  ['Characters', 'Specials'].map(g => `<div class="gruppe"><h3>${g}</h3>${zeilen(ARTEN.filter(a => a.gruppe === g))}</div>`).join('') +
+  `<div class="gruppe"><h3>Extras</h3>${zeilen(EXTRAS)}</div>`;
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
