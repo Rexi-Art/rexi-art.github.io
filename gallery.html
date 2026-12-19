@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rexi ✦ gallery</title>
+<meta name="description" content="rexi's art gallery: headshots, halfbodies, fullbodies, reference sheets and stickers.">
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+main { position: relative; z-index: 1; padding: 6vh 6vw 10vh; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: clamp(36px, 4.6vw, 60px); font-style: italic; font-weight: 700; line-height: 1.1; }
+h1 em { color: var(--green); }
+.sub { margin-top: 12px; color: var(--cream-dim); font-size: 18px; line-height: 1.5; max-width: 640px; }
+
+/* Filter */
+.filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.filter button { font: inherit; font-size: 16px; color: var(--cream); background: rgba(12,11,9,.55); cursor: pointer;
+  border: 1px solid rgba(236,223,191,.4); border-radius: 999px; padding: 7px 16px; transition: background .2s, color .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.filter button:hover { transform: scale(1.06); }
+.filter button.an { background: var(--green-light); color: var(--ink); border-color: var(--green-light); }
+.filter button span { opacity: .65; margin-left: 4px; font-size: 14px; }
+
+/* Bilder: Spalten-Layout, jedes Bild in seinem eigenen Format */
+.wand { columns: 3 280px; column-gap: 20px; margin-top: 26px; }
+.werk { break-inside: avoid; margin: 0 0 20px; display: block; width: 100%; padding: 12px 12px 14px; text-align: left; font: inherit; color: inherit; cursor: zoom-in;
+  border: 1.5px solid rgba(236,223,191,.35); border-radius: 20px; background: linear-gradient(180deg, #1d1a14, #110f0c);
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), border-color .2s; }
+.werk:hover { transform: translateY(-5px); border-color: var(--cream); }
+.werk img { display: block; width: 100%; height: auto; border-radius: 14px; background: rgba(236,223,191,.05); }
+.werk .unter { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; padding: 0 4px; }
+.werk .titel { font-size: 19px; font-style: italic; font-weight: 700; }
+.werk .art { font-size: 14px; color: var(--green-light); white-space: nowrap; }
+.leer { color: var(--cream-dim); font-style: italic; margin-top: 26px; }
+
+/* Großansicht */
+.gross { position: fixed; inset: 0; z-index: 50; background: rgba(8,7,5,.92); backdrop-filter: blur(6px); display: none;
+  place-items: center; padding: 4vh 4vw; cursor: zoom-out; }
+.gross.offen { display: grid; }
+.gross figure { margin: 0; display: grid; gap: 12px; justify-items: center; max-height: 92vh; }
+.gross img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.gross figcaption { font-style: italic; font-size: 18px; }
+.gross figcaption b { color: var(--green-light); font-weight: normal; margin-left: 8px; font-size: 15px; }
+.gross .zu { position: absolute; top: 18px; right: 22px; font: inherit; font-size: 30px; line-height: 1; color: var(--cream); background: none; border: 0; cursor: pointer; }
+
+.ende { margin-top: 30px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; color: var(--cream-dim); font-size: 17px; font-style: italic; }
+.knopf { display: inline-block; background: var(--cream); color: var(--ink); text-shadow: none; border-radius: 999px; padding: 12px 24px;
+  font-size: 18px; font-style: italic; white-space: nowrap; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), background .2s; }
+.knopf:hover { transform: scale(1.08); background: var(--green-light); }
+
+footer { position: relative; z-index: 1; text-align: center; color: var(--cream-dim); font-style: italic; padding: 0 6vw 40px; font-size: 15px; }
+footer a { text-decoration: underline; text-decoration-color: var(--green); }
+@media (max-width: 700px) { .wand { columns: 2 150px; column-gap: 12px; } .werk { padding: 8px 8px 10px; margin-bottom: 12px; } .werk .titel { font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+
+<nav>
+  <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
+  <div class="links">
+    <a class="aktiv" href="gallery.html">Gallery</a>
+    <a href="index.html#commissions">Commissions</a>
+    <a href="prices.html">Prices</a>
+    <a href="queue.html">Queue</a>
+    <a href="https://x.com/rexileinn" target="_blank" rel="noopener">Contact</a>
+  </div>
+  <span class="status">Commissions open</span>
+</nav>
+
+<main>
+  <h1>My <em>gallery</em></h1>
+  <p class="sub">A few of my favorite pieces ✦ Tap a picture to see it big.</p>
+
+  <div class="filter" id="filter"></div>
+  <div class="wand" id="wand"></div>
+
+  <div class="ende"><span>Like what you see?</span><a class="knopf" href="prices.html">See my prices ✦</a></div>
+</main>
+
+<div class="gross" id="gross" role="dialog" aria-modal="true" aria-label="Picture">
+  <button class="zu" aria-label="Close">✕</button>
+  <figure><img id="gross-bild" alt=""><figcaption id="gross-text"></figcaption></figure>
+</div>
+
+<footer>Questions? Message me on <a href="https://x.com/rexileinn" target="_blank" rel="noopener">X</a>, <a href="https://discord.com/users/650438038656385034" target="_blank" rel="noopener">Discord</a> or <a href="https://t.me/rexilein" target="_blank" rel="noopener">Telegram</a> ✦</footer>
+
+<script>
+/* ===== Hier Bilder eintragen (neueste nach oben) =====
+   art: 'Headshot' | 'Halfbody' | 'Fullbody' | 'Reference Sheet' | 'Sticker'
+   bild: Datei in bilder/galerie/, w/h: Bildgröße in Pixeln (verhindert Springen beim Laden) */
+const WERKE = [
+  { titel: 'Cozy Christmas', art: 'Headshot', bild: 'bilder/galerie/weihnachten-headshot.jpg', w: 1237, h: 1227,
+    alt: "rexi's brown dog character winking, wearing a green Christmas hat and a striped scarf" },
+  { titel: 'My sona', art: 'Halfbody', bild: 'bilder/galerie/sona-halfbody.png', w: 1017, h: 1400,
+    alt: "rexi's brown dog character in an olive hoodie with a star tag, winking" }
+];
+/* ===================================================== */
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ARTEN = ['Headshot', 'Halfbody', 'Fullbody', 'Reference Sheet', 'Sticker'];
+let aktiv = 'All';
+
+function zeige() {
+  const da = ARTEN.filter(a => WERKE.some(w => w.art === a));
+  document.getElementById('filter').innerHTML = ['All', ...da].map(a => {
+    const n = a === 'All' ? WERKE.length : WERKE.filter(w => w.art === a).length;
+    return `<button class="${a === aktiv ? 'an' : ''}" data-art="${esc(a)}">${esc(a)}<span>${n}</span></button>`;
+  }).join('');
+  const liste = WERKE.map((w, i) => [w, i]).filter(([w]) => aktiv === 'All' || w.art === aktiv);
+  document.getElementById('wand').innerHTML = liste.length ? liste.map(([w, i]) =>
+    `<button class="werk" data-i="${i}"><img src="${esc(w.bild)}" alt="${esc(w.alt)}" width="${w.w}" height="${w.h}" loading="lazy">` +
+    `<span class="unter"><span class="titel">${esc(w.titel)}</span><span class="art">${esc(w.art)}</span></span></button>`).join('')
+    : '<p class="leer">Nothing here yet ✦</p>';
+}
+zeige();
+
+document.getElementById('filter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  aktiv = b.dataset.art; zeige();
+});
+
+const gross = document.getElementById('gross');
+document.getElementById('wand').addEventListener('click', e => {
+  const b = e.target.closest('.werk'); if (!b) return;
+  const w = WERKE[b.dataset.i];
+  const img = document.getElementById('gross-bild'); img.src = w.bild; img.alt = w.alt;
+  document.getElementById('gross-text').innerHTML = `${esc(w.titel)}<b>${esc(w.art)}</b>`;
+  gross.classList.add('offen'); gross.querySelector('.zu').focus();
+});
+const schliessen = () => gross.classList.remove('offen');
+gross.addEventListener('click', schliessen);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') schliessen(); });
+</script>
+<script src="nav.js?v=2"></script>
+</body>
+</html>
