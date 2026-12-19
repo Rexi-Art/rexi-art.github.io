@@ -160,8 +160,19 @@ daten.onerror = () => {
   document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="leer" style="margin-top:40px">Oops, the queue could not be loaded right now. Please try again in a moment ✦</div>');
 };
 document.head.appendChild(daten);
+// Offene Seite aktuell halten: jede Minute (nur wenn sichtbar) und beim Zurückkommen in den Tab frisch nachladen
+function nachladen() {
+  if (document.hidden) return;
+  const s = document.createElement('script'); const alt = (window.QUEUE || {}).stand;
+  s.src = 'queue-daten.js?t=' + Date.now();
+  s.onload = () => { s.remove(); if ((window.QUEUE || {}).stand !== alt) zeigeQueue(); };
+  s.onerror = () => s.remove();
+  document.head.appendChild(s);
+}
+setInterval(nachladen, 60000);
+document.addEventListener('visibilitychange', nachladen);
 </script>
-<script src="status.js?v=1"></script>
+<script src="status.js?v=2"></script>
 <script src="nav.js?v=4"></script>
 </body>
 </html>
