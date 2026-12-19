@@ -2,7 +2,7 @@
 // true  = "Commissions open"  (Badge leuchtet, Knöpfe führen zum Formular)
 // false = "Commissions closed" (Badge grau, Knöpfe führen zur Kontaktseite, Hinweis auf der Request-Seite)
 // Nach dem Ändern: ?v= bei status.js in allen 6 Seiten hochzählen und hochladen.
-const COMMISSIONS_OFFEN = true;
+const COMMISSIONS_OFFEN = false;
 
 (function () {
   if (COMMISSIONS_OFFEN) return;
