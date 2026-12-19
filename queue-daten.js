@@ -1,2 +1,2 @@
 // Automatisch erzeugt aus Commissions-Log.csv und Commissions/Anfragen. Nicht von Hand aendern.
-window.QUEUE = { stand: "2026-12-19T16:42", items: [{"code":"SIL","typ":"Reference Sheet","gruppe":"prog","label":"Lineart","schritt":2,"von":4,"avatar":"","bild":""},{"code":"REX","typ":"Icon / Headshot","gruppe":"req","label":"Requested","schritt":0,"von":4,"avatar":"bilder/queue/35df537f-avatar.png","bild":""}] };
+window.QUEUE = { stand: "2026-12-19T17:08", items: [{"code":"SIL","typ":"Reference Sheet","gruppe":"prog","label":"Lineart","schritt":2,"von":4,"avatar":"","bild":""},{"code":"REX","typ":"Icon / Headshot","gruppe":"wait","label":"Waitlist","schritt":0,"von":4,"avatar":"bilder/queue/c5a5a6e2-avatar.png","bild":""}] };
