@@ -10,7 +10,7 @@
 <meta property="og:title" content="rexi ✦ queue">
 <meta property="og:description" content="rexi's commission queue: requested, waitlist, in progress and finished.">
 <meta property="og:url" content="https://rexi-art.github.io/queue.html">
-<meta property="og:image" content="https://rexi-art.github.io/bilder/og-bild.jpg">
+<meta property="og:image" content="https://rexi-art.github.io/bilder/og-bild-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,6 +49,7 @@ section.q.leer-abschnitt .leer { margin-top: 10px; padding: 10px 16px; font-size
 .card { position: relative; border: 1.5px solid rgba(236,223,191,.35); border-radius: 18px; padding: 16px 12px 14px;
   background: linear-gradient(180deg, rgba(236,223,191,.06), rgba(12,11,9,.55)); display: grid; justify-items: center; gap: 8px;
   text-align: center; }
+.card { align-content: start; } .pill { align-self: center; }
 .platz { position: absolute; top: 10px; left: 12px; font-size: 13px; font-weight: 700; color: var(--green-light); letter-spacing: .04em; }
 .ava { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; background: var(--cream); color: var(--ink);
   box-shadow: 0 0 0 3px var(--night), 0 0 0 5px rgba(236,223,191,.35); display: grid; place-items: center; }
@@ -102,7 +103,7 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
   <h1>Commission <em>queue</em></h1>
   <p class="sub">Here's where your commission is at right now ✦ Names are shortened to three letters, so look for yours! Each piece usually takes <b>1–3 weeks</b>.</p>
   <div class="stand" id="stand">✦ Updated <b>–</b></div>
-  <div class="steps" aria-label="Steps">Steps: <span class="pill prog">1 Sketch</span><i>→</i><span class="pill prog">2 Lineart</span><i>→</i><span class="pill prog">3 Color</span><i>→</i><span class="pill prog">4 Shading</span><i>→</i><span class="pill done">Done</span></div>
+  <div class="steps" aria-label="Steps">Steps: <span class="pill prog">1 Sketch</span><i>→</i><span class="pill prog">2 Lineart</span><i>→</i><span class="pill prog">3 Color</span><i>→</i><span class="pill prog">4 Shading</span><i>→</i><span class="pill prog">Done</span></div>
 
   <section class="q"><h2>Requested <span class="n" id="nReq">0</span></h2>
     <p class="note">Your request came in! I'll check it and message you about price and details.</p><div id="req"></div></section>
@@ -122,7 +123,7 @@ const STERN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.
 const KLASSE = { req: 'req', wait: 'wait', prog: 'prog', done: 'done' };
 
 function karte(it, nr) {
-  const ava = it.avatar ? `<img src="${esc(it.avatar)}" alt="" loading="lazy">` : STERN;
+  const ava = it.avatar ? `<img src="${esc(it.avatar)}" alt="" loading="lazy" onerror="this.outerHTML=STERN">` : STERN;
   const bar = it.gruppe === 'prog' ? `<div class="punkte" aria-hidden="true">${Array.from({ length: it.von }, (_, k) => `<i class="${k + 1 < it.schritt ? 'fertig' : k + 1 === it.schritt ? 'jetzt' : ''}"></i>`).join('')}</div><div class="schritt">${it.schritt ? `Step ${it.schritt} of ${it.von}` : 'Just started'}</div>` : '';
   const prev = it.bild ? `<div class="preview"><a href="${esc(it.bild)}" target="_blank" rel="noopener"><img src="${esc(it.bild)}" alt="Finished commission for ${esc(it.code)}" loading="lazy"></a></div>` : '';
   const platz = it.gruppe === 'wait' ? `<span class="platz" title="Your spot on the waitlist">#${nr + 1}</span>` : '';
@@ -139,21 +140,28 @@ function fuelle(gruppe, id, leerText) {
 function zeigeQueue() {
 Q = window.QUEUE || { stand: '', items: [] };
 const zaehler = {}, gesamt = {};
-Q.items.forEach(x => { if (x.code !== '???') gesamt[x.code] = (gesamt[x.code] || 0) + 1; });
+Q.items.forEach(x => { if (x.code === '???') x.code = 'Anon'; });
+Q.items.forEach(x => { if (x.code !== 'Anon') gesamt[x.code] = (gesamt[x.code] || 0) + 1; });
 Q.items.forEach(x => { if (gesamt[x.code] > 1) { zaehler[x.code] = (zaehler[x.code] || 0) + 1; if (zaehler[x.code] > 1) x.code += '·' + zaehler[x.code]; } });
 fuelle('prog', 'prog', 'Nothing on the desk right now ✦');
 fuelle('req', 'req', 'No open requests right now ✦');
 fuelle('wait', 'wait','The waitlist is empty, so now is a great time to ask!');
 fuelle('done', 'done', 'No finished pieces yet, the first ones are on their way ✦');
 if (Q.stand) { const d = new Date(Q.stand);
-  document.querySelector('#stand b').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+  document.querySelector('#stand b').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }); }
 }
 // Daten nachladen, mit ?t=… (aktuelle Zeit): so holt der Browser sie jedes Mal frisch statt bis zu 10 Minuten die alte Version
 const daten = document.createElement('script');
 daten.src = 'queue-daten.js?t=' + Date.now();
-daten.onload = daten.onerror = zeigeQueue;
+daten.onload = zeigeQueue;
+daten.onerror = () => {
+  document.querySelectorAll('section.q').forEach(s => s.style.display = 'none');
+  document.querySelector('#stand b').textContent = '–';
+  document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="leer" style="margin-top:40px">Oops, the queue could not be loaded right now. Please try again in a moment ✦</div>');
+};
 document.head.appendChild(daten);
 </script>
+<script src="status.js?v=1"></script>
 <script src="nav.js?v=4"></script>
 </body>
 </html>

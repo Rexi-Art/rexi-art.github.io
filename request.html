@@ -10,7 +10,7 @@
 <meta property="og:title" content="rexi ✦ request a commission">
 <meta property="og:description" content="Request a commission from rexi: tell me who you are, what you'd like and your idea, step by step.">
 <meta property="og:url" content="https://rexi-art.github.io/request.html">
-<meta property="og:image" content="https://rexi-art.github.io/bilder/og-bild.jpg">
+<meta property="og:image" content="https://rexi-art.github.io/bilder/og-bild-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,10 @@ h1 em { color: var(--green); }
 .formular { margin-top: 28px; border: 1.5px solid rgba(236,223,191,.35); border-radius: 24px; padding: 18px 22px 10px;
   background: linear-gradient(180deg, #1d1a14, #110f0c); }
 .formular iframe { display: block; width: 100%; border: 0; }  /* Höhe setzt Tally automatisch passend zur jeweiligen Seite */
-.laedt { color: var(--cream-dim); font-style: italic; padding: 30px 6px; }
+.formular { position: relative; }
+.laedt { position: absolute; left: 28px; top: 34px; color: var(--cream-dim); font-style: italic; animation: laedt-puls 1.6s ease-in-out infinite; }
+@keyframes laedt-puls { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .laedt { animation: none; } }
 .notfall { margin-top: 18px; color: var(--cream-dim); font-size: 15px; line-height: 1.5; }
 .notfall a { text-decoration: underline; text-decoration-color: var(--green); }
 @media (max-width: 600px) { .formular { padding: 10px 10px 4px; border-radius: 18px; } }
@@ -51,10 +54,11 @@ h1 em { color: var(--green); }
   <h1>Request a <em>commission</em></h1>
   <p class="sub">Just a few quick steps ✦ Tell me who you are, what you'd like and your idea. You'll see everything again before you send it.</p>
 
-  <div class="formular">
+  <div class="formular" data-formular>
+    <p class="laedt" id="laedt">Loading form… ✦</p>
     <!-- Tally-Formular 1WKzBM (Bearbeiten: https://tally.so/forms/1WKzBM/edit) -->
     <iframe data-tally-src="https://tally.so/embed/1WKzBM?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-      loading="lazy" width="100%" height="420" title="Request a commission ✦"></iframe>
+      loading="lazy" width="100%" height="420" title="Request a commission ✦" onload="if (this.src) { var l = document.getElementById('laedt'); if (l) l.remove(); }"></iframe>
   </div>
   <p class="notfall">Questions before you request? Message me on the <a href="contact.html">contact page</a> ✦</p>
 </main>
@@ -65,6 +69,7 @@ var d = document, w = 'https://tally.so/widgets/embed.js';
 var v = function () { if (typeof Tally !== 'undefined') Tally.loadEmbeds(); else d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (e) { e.src = e.dataset.tallySrc; }); };
 if (typeof Tally !== 'undefined') v(); else if (d.querySelector('script[src="' + w + '"]') == null) { var s = d.createElement('script'); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s); }
 </script>
+<script src="status.js?v=1"></script>
 <script src="nav.js?v=4"></script>
 </body>
 </html>
