@@ -61,12 +61,16 @@ h1 em { color: var(--green); }
    Kleine Punkte und Sternchen, die zufällig verteilt sanft auf- und abglimmen. Erzeugt vom Skript unten. */
 .funkeln { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .funkeln i { position: absolute; border-radius: 50%; background: var(--cream); opacity: 0;
-  box-shadow: 0 0 6px 1px rgba(236, 223, 191, .5); animation: glimmen var(--d) ease-in-out var(--w) infinite; }
-.funkeln b { position: absolute; color: var(--cream); opacity: 0; filter: drop-shadow(0 0 4px rgba(236, 223, 191, .6));
+  box-shadow: 0 0 8px 1px rgba(236, 223, 191, .7); animation: glimmen var(--d) ease-in-out var(--w) infinite; }
+.funkeln b { position: absolute; color: var(--cream); opacity: 0; filter: drop-shadow(0 0 6px rgba(236, 223, 191, .8));
   animation: glimmen var(--d) ease-in-out var(--w) infinite; }
 .funkeln b svg { display: block; width: 100%; height: 100%; }
 @keyframes glimmen { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: var(--o); transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .funkeln i, .funkeln b { animation: none; opacity: calc(var(--o) * .5); } }
+/* Aufblitzen: Sterne im Stil des Hintergrunds, lange unsichtbar, dann kurz hell mit leichtem Drehen */
+.funkeln b.blitz { animation: blitzen var(--d) ease-in-out var(--w) infinite; filter: drop-shadow(0 0 10px rgba(236, 223, 191, .9)); }
+@keyframes blitzen { 0%, 78%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  86% { opacity: var(--o); transform: scale(1) rotate(20deg); } 92% { opacity: calc(var(--o) * .6); transform: scale(.85) rotate(35deg); } }
+@media (prefers-reduced-motion: reduce) { .funkeln i, .funkeln b { animation: none; opacity: calc(var(--o) * .5); } .funkeln b.blitz { display: none; } }
 </style>
 </head>
 <body>
@@ -141,14 +145,19 @@ h1 em { color: var(--green); }
   const STERN = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
   const z = (a, b) => a + Math.random() * (b - a);
   const flaeche = innerWidth * innerHeight;
-  const punkte = Math.round(Math.min(70, Math.max(25, flaeche / 26000))), sterne = Math.round(punkte / 7);
+  const punkte = Math.round(Math.min(130, Math.max(45, flaeche / 14000))), sterne = Math.round(punkte / 6), blitze = Math.round(punkte / 14);
   const setze = (el, groesse, hell) => {
     el.style.cssText = `left:${z(1, 99)}vw;top:${z(1, 97)}vh;width:${groesse}px;height:${groesse}px;` +
       `--d:${z(3, 8).toFixed(1)}s;--w:${(-z(0, 8)).toFixed(1)}s;--o:${hell.toFixed(2)}`;
     box.appendChild(el);
   };
-  for (let i = 0; i < punkte; i++) setze(document.createElement('i'), z(1.2, 2.8), z(.3, .75));
-  for (let i = 0; i < sterne; i++) { const b = document.createElement('b'); b.innerHTML = STERN; setze(b, z(7, 14), z(.35, .7)); }
+  // Größen gemischt: meist klein, manche mittel, wenige groß
+  const groesse = () => { const r = Math.random(); return r < .65 ? z(1, 2.2) : r < .92 ? z(2.2, 3.4) : z(3.4, 4.8); };
+  for (let i = 0; i < punkte; i++) setze(document.createElement('i'), groesse(), z(.5, 1));
+  for (let i = 0; i < sterne; i++) { const b = document.createElement('b'); b.innerHTML = STERN; setze(b, z(6, 18), z(.5, .9)); }
+  // ab und zu aufblitzende größere Sterne (lange Pause, kurzer Glanz)
+  for (let i = 0; i < blitze; i++) { const b = document.createElement('b'); b.className = 'blitz'; b.innerHTML = STERN; setze(b, z(16, 30), z(.7, 1));
+    b.style.setProperty('--d', z(7, 14).toFixed(1) + 's'); b.style.setProperty('--w', (-z(0, 14)).toFixed(1) + 's'); }
 })();
 </script>
 <script src="nav.js?v=4"></script>
