@@ -48,7 +48,8 @@ nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; 
 /* Logo = rexis Unterschrift; der Stern ist ein eigenes Bild an seiner Originalstelle (für Dreh- und Dive-Animation) */
 .sig { position: relative; display: block; height: 54px; margin: -10px 0 -2px; }
 .sig-text { display: block; height: 100%; width: auto; filter: drop-shadow(0 0 .4px var(--cream)) drop-shadow(0 1px 6px rgba(0,0,0,.6)); }
-.sig-stern { position: absolute; left: 78.8%; top: 28.4%; width: 20.7%; height: auto; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+/* in der kleinen Leiste etwas höher als im Original (28.4%), sonst wirkt er neben dem Text zu tief */
+.sig-stern { position: absolute; left: 79.5%; top: 12%; width: 20.7%; height: auto; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
 
 /* Wandernde Pille unter dem aktuellen Tab (Position setzt nav.js) */
 .nav-pill { position: absolute; bottom: 7px; left: 0; width: 0; height: 5px; border-radius: 999px; background: var(--green-light);
