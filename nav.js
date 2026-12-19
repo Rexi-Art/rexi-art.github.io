@@ -76,10 +76,29 @@
     return s;
   }
 
-  if (logo && logoStern && !ruhig) {
+  // Sanfter Ersatz bei „Bewegung reduzieren": kein Zoom, kein Drehen, nur Überblenden mit kleinem Stern
+  function sanfteDecke(sichtbar) {
+    const d = document.createElement('div');
+    d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = `position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--night);opacity:${sichtbar ? 1 : 0};display:flex;align-items:center;justify-content:center;color:var(--cream)`;
+    d.innerHTML = STERN;
+    d.firstChild.style.cssText = 'display:block;width:44px;height:44px';
+    document.body.appendChild(d);
+    return d;
+  }
+  const kannAnimieren = typeof Element.prototype.animate === 'function';
+
+  if (logo && logoStern && kannAnimieren) {
     logo.addEventListener('click', e => {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      try { sessionStorage.setItem('sternDive', ruhig ? 'sanft' : '1'); } catch (err) {}
+      if (ruhig) {
+        const d = sanfteDecke(false);
+        d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-in', fill: 'forwards' })
+          .onfinish = () => { location.href = logo.href; };
+        return;
+      }
       const r = logoStern.getBoundingClientRect();
       const s = sternEbene(r.left + r.width / 2, r.top + r.height / 2, r.width);
       logoStern.style.visibility = 'hidden';
@@ -89,15 +108,18 @@
         { transform: 'scale(2.2) rotate(40deg)', offset: .25 },
         { transform: `scale(${faktor}) rotate(180deg)` }
       ], { duration: 850, easing: 'cubic-bezier(.6, 0, .9, .4)', fill: 'forwards' });
-      try { sessionStorage.setItem('sternDive', '1'); } catch (err) {}
       flug.onfinish = () => { location.href = logo.href; };
     });
   }
 
-  // Ankunft auf der Startseite: aus dem Stern wieder „herausfliegen"
+  // Ankunft auf der Startseite: aus dem Stern wieder „herausfliegen" (oder sanft aufblenden)
   let dive = null;
   try { dive = sessionStorage.getItem('sternDive'); sessionStorage.removeItem('sternDive'); } catch (err) {}
-  if (dive && !ruhig) {
+  if (dive && kannAnimieren && (ruhig || dive === 'sanft')) {
+    const d = sanfteDecke(true);
+    d.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: 650, easing: 'ease-out', fill: 'forwards' })
+      .onfinish = () => d.remove();
+  } else if (dive && kannAnimieren) {
     const decke = document.createElement('div');
     decke.style.cssText = 'position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--cream)';
     document.body.appendChild(decke);
