@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rexi ✦ queue</title>
 <meta name="description" content="rexi's commission queue: requested, waitlist, in progress and finished.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=7">
 <style>
 main { position: relative; z-index: 1; padding: 6vh 6vw 12vh; max-width: 1180px; margin: 0 auto; }
@@ -32,8 +34,8 @@ section.q p.note { margin-top: 8px; color: var(--cream-dim); font-style: italic;
 /* Karten */
 .card { position: relative; border: 1.5px solid rgba(236,223,191,.35); border-radius: 18px; padding: 16px 12px 14px;
   background: linear-gradient(180deg, rgba(236,223,191,.06), rgba(12,11,9,.55)); display: grid; justify-items: center; gap: 8px;
-  text-align: center; transition: transform .2s, border-color .2s; }
-.card:hover { transform: translateY(-3px); border-color: var(--cream); }
+  text-align: center; }
+.platz { position: absolute; top: 10px; left: 12px; font-size: 13px; font-weight: 700; color: var(--green-light); letter-spacing: .04em; }
 .ava { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; background: var(--cream); color: var(--ink);
   box-shadow: 0 0 0 3px var(--night), 0 0 0 5px rgba(236,223,191,.35); display: grid; place-items: center; }
 .ava img { width: 100%; height: 100%; object-fit: cover; }
@@ -89,38 +91,47 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
     <p class="note">Your request came in! I'll check it and message you about price and details.</p><div id="req"></div></section>
   <section class="q"><h2>Waitlist <span class="n" id="nWait">0</span></h2>
     <p class="note">You're on the list! I'll message you as soon as I start on yours.</p><div id="wait"></div></section>
-  <section class="q"><h2>In progress <span class="n" id="nProg">0</span></h2><div id="prog"></div></section>
+  <section class="q"><h2>In progress <span class="n" id="nProg">0</span></h2>
+    <p class="note">I'm drawing these right now! The bar shows how far along each one is.</p><div id="prog"></div></section>
   <section class="q"><h2>Finished <span class="n" id="nDone">0</span></h2><div id="done"></div></section>
 </main>
 
 <footer>Want a spot in the queue? Message me on <a href="https://x.com/rexileinn" target="_blank" rel="noopener">X</a>, <a href="https://discord.com/users/650438038656385034" target="_blank" rel="noopener">Discord</a> or <a href="https://t.me/rexilein" target="_blank" rel="noopener">Telegram</a> ✦</footer>
 
 <!-- Die Daten schreibt _System/Tools/commissions-uebersicht.ps1 automatisch aus dem Commissions-Log -->
-<!-- ?t=… mit der aktuellen Zeit: so holt der Browser die Daten jedes Mal frisch, statt bis zu 10 Minuten die alte Version zu zeigen -->
-<script>document.write('<script src="queue-daten.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
-const Q = window.QUEUE || { stand: '', items: [] };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const STERN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
 const KLASSE = { req: 'req', wait: 'wait', prog: 'prog', done: 'done' };
 
-function karte(it) {
+function karte(it, nr) {
   const ava = it.avatar ? `<img src="${esc(it.avatar)}" alt="" loading="lazy">` : STERN;
   const bar = it.gruppe === 'prog' && it.schritt ? `<div class="bar" title="Step ${it.schritt} of ${it.von}"><i style="width:${Math.round(it.schritt / it.von * 100)}%"></i></div>` : '';
   const prev = it.bild ? `<div class="preview"><a href="${esc(it.bild)}" target="_blank" rel="noopener"><img src="${esc(it.bild)}" alt="Finished commission for ${esc(it.code)}" loading="lazy"></a></div>` : '';
-  return `<div class="card${it.gruppe === 'req' ? ' req' : ''}"><div class="ava">${ava}</div><div class="code">${esc(it.code)}</div>
+  const platz = it.gruppe === 'wait' ? `<span class="platz" title="Your spot on the waitlist">#${nr + 1}</span>` : '';
+  return `<div class="card${it.gruppe === 'req' ? ' req' : ''}">${platz}<div class="ava">${ava}</div><div class="code">${esc(it.code)}</div>
     <div class="typ">${esc(it.typ)}</div><span class="pill ${KLASSE[it.gruppe]}">${esc(it.label)}</span>${bar}${prev}</div>`;
 }
+let Q = { stand: '', items: [] };
 function fuelle(gruppe, id, leerText) {
   const l = Q.items.filter(x => x.gruppe === gruppe);
   document.getElementById('n' + id[0].toUpperCase() + id.slice(1)).textContent = l.length;
-  document.getElementById(id).outerHTML = l.length ? `<div class="grid" id="${id}">${l.map(karte).join('')}</div>` : `<div class="leer" id="${id}">${leerText}</div>`;
+  document.getElementById(id).outerHTML = l.length ? `<div class="grid" id="${id}">${l.map((x, i) => karte(x, i)).join('')}</div>` : `<div class="leer" id="${id}">${leerText}</div>`;
 }
+function zeigeQueue() {
+Q = window.QUEUE || { stand: '', items: [] };
 fuelle('prog', 'prog', 'Nothing on the desk right now ✦');
 fuelle('req', 'req', 'No open requests right now ✦');
 fuelle('wait', 'wait','The waitlist is empty, so now is a great time to ask!');
 fuelle('done', 'done', 'No finished pieces yet, the first ones are on their way ✦');
-if (Q.stand) document.querySelector('#stand b').textContent = new Date(Q.stand).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+if (Q.stand) { const d = new Date(Q.stand);
+  document.querySelector('#stand b').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+}
+// Daten nachladen, mit ?t=… (aktuelle Zeit): so holt der Browser sie jedes Mal frisch statt bis zu 10 Minuten die alte Version
+const daten = document.createElement('script');
+daten.src = 'queue-daten.js?t=' + Date.now();
+daten.onload = daten.onerror = zeigeQueue;
+document.head.appendChild(daten);
 </script>
 <script src="nav.js?v=4"></script>
 </body>
