@@ -95,7 +95,8 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
 <footer>Want a spot in the queue? Message me on <a href="https://x.com/rexileinn" target="_blank" rel="noopener">X</a>, <a href="https://discord.com/users/650438038656385034" target="_blank" rel="noopener">Discord</a> or <a href="https://t.me/rexilein" target="_blank" rel="noopener">Telegram</a> ✦</footer>
 
 <!-- Die Daten schreibt _System/Tools/commissions-uebersicht.ps1 automatisch aus dem Commissions-Log -->
-<script src="queue-daten.js"></script>
+<!-- ?t=… mit der aktuellen Zeit: so holt der Browser die Daten jedes Mal frisch, statt bis zu 10 Minuten die alte Version zu zeigen -->
+<script>document.write('<script src="queue-daten.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
 const Q = window.QUEUE || { stand: '', items: [] };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
