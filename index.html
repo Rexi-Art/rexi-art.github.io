@@ -5,9 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rexi ✦ art & commissions</title>
 <meta name="description" content="rexi – digital art, reference sheets & commissions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rexi ✦ art &amp; commissions">
+<meta property="og:title" content="rexi ✦ art &amp; commissions">
+<meta property="og:description" content="rexi – digital art, reference sheets &amp; commissions.">
+<meta property="og:url" content="https://rexi-art.github.io/">
+<meta property="og:image" content="https://rexi-art.github.io/bilder/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
 /* ---------- Hero ----------
    Alles skaliert mit --u: 1vw, aber nie mehr als die Fensterhöhe erlaubt (16:9).
@@ -45,6 +54,9 @@ h1 em { color: var(--green); }
   animation: offen-punkt 1.6s ease-in-out infinite; }
 .offen-knopf:hover { background: rgba(127,162,135,.3); transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .offen-knopf, .offen-knopf i { animation: none; } }
+.offen-knopf { white-space: nowrap; max-width: 100%; }
+.offen-knopf i { flex: none; }
+@media (max-width: 360px) { .offen-knopf { font-size: 14px; padding-left: .9em; padding-right: .9em; } .offen-knopf span { font-size: 0; } .offen-knopf span::after { content: "✦"; font-size: 14px; } }
 .tiles { margin-top: calc(var(--u) * 2.2) !important; }
 .socials { display: flex; gap: calc(var(--u) * .8); margin-top: calc(var(--u) * 2.4); align-items: center; }
 .socials a { width: max(38px, calc(var(--u) * 3)); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--cream); display: grid; place-items: center; transition: background .2s, color .2s, transform .2s; }
@@ -118,7 +130,7 @@ h1 em { color: var(--green); }
   <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
   <div class="links">
     <a href="gallery.html">Gallery</a>
-    <a href="request.html">Commissions</a>
+    <a href="request.html">Request</a>
     <a href="queue.html">Queue</a>
     <a href="prices.html">Prices</a>
     <a href="contact.html">Contact</a>
@@ -162,7 +174,7 @@ h1 em { color: var(--green); }
   </section>
 
   <div class="art">
-    <img class="char" src="bilder/charakter.png" alt="rexi's character: a brown dog in an olive hoodie with a star tag, winking">
+    <img class="char" src="bilder/charakter.webp" alt="rexi's character: a brown dog in an olive hoodie with a star tag, winking">
   </div>
 </main>
 

@@ -153,3 +153,11 @@ html.blick-auf { overflow: hidden; }
   nav .links { gap: 7px; flex-wrap: nowrap; } nav .links a { font-size: 15px; } nav .links a.aktiv { font-size: 18px; padding: 0 6px 2px; }
 }
 @media (max-width: 380px) { nav .links { gap: 5px; } nav .links a { font-size: 13.5px; } nav .links a.aktiv { font-size: 16px; } }
+
+/* Handy: größere Tippfläche für die Tabs (ca. 40 px hoch), ohne dass die Leiste höher wird */
+@media (max-width: 700px) {
+  nav .links a:not(.aktiv) { padding-top: 11px; padding-bottom: 11px; margin-top: -11px; margin-bottom: -11px; }
+  /* „Commissions open" am Handy als schmale Zeile über den Tabs */
+  nav { flex-wrap: wrap; row-gap: 8px; padding-top: 6px; }
+  nav .status { display: block; order: -1; width: 100%; margin: 0; text-align: center; font-size: 10.5px; padding: 3px 10px; letter-spacing: .1em; }
+}

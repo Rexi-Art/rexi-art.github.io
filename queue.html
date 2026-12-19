@@ -5,9 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rexi ✦ queue</title>
 <meta name="description" content="rexi's commission queue: requested, waitlist, in progress and finished.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rexi ✦ art &amp; commissions">
+<meta property="og:title" content="rexi ✦ queue">
+<meta property="og:description" content="rexi's commission queue: requested, waitlist, in progress and finished.">
+<meta property="og:url" content="https://rexi-art.github.io/queue.html">
+<meta property="og:image" content="https://rexi-art.github.io/bilder/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
 main { position: relative; z-index: 1; padding: 6vh 6vw 12vh; max-width: 1180px; margin: 0 auto; }
 h1 { font-size: clamp(36px, 4.6vw, 60px); font-style: italic; font-weight: 700; line-height: 1.1; }
@@ -16,6 +25,7 @@ h1 em { color: var(--green); }
 .stand { margin-top: 18px; display: inline-flex; gap: 10px; align-items: center; font-style: italic; color: var(--cream-dim);
   border: 1px solid rgba(236,223,191,.3); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
 .stand b { color: var(--cream); font-weight: normal; }
+.sub b { color: var(--cream); font-weight: normal; }
 
 /* Schritt-Legende */
 .steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 26px; font-size: 14px; color: var(--cream-dim); }
@@ -29,6 +39,10 @@ section.q h2 .n { font-style: normal; font-size: 15px; min-width: 30px; height: 
 section.q h2::after { content: ""; flex: 1; height: 2px; background: var(--cream); opacity: .35; }
 section.q p.note { margin-top: 8px; color: var(--cream-dim); font-style: italic; font-size: 15px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 18px; }
+section.q.leer-abschnitt { margin-top: 30px; }
+section.q.leer-abschnitt h2 { font-size: 21px; opacity: .75; }
+section.q.leer-abschnitt p.note { display: none; }
+section.q.leer-abschnitt .leer { margin-top: 10px; padding: 10px 16px; font-size: 14px; }
 .leer { margin-top: 18px; color: var(--cream-dim); font-style: italic; border: 1.5px dashed rgba(236,223,191,.3); border-radius: 18px; padding: 22px; text-align: center; }
 
 /* Karten */
@@ -48,8 +62,11 @@ section.q p.note { margin-top: 8px; color: var(--cream-dim); font-style: italic;
 .card.req { border-style: dashed; }
 .pill.prog { color: var(--green-light); }
 .pill.done { color: var(--ink); background: var(--green-light); border-color: var(--green-light); }
-.bar { width: 80%; height: 4px; border-radius: 4px; background: rgba(236,223,191,.15); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--green-light); border-radius: 4px; }
+.punkte { display: flex; gap: 6px; align-items: center; }
+.punkte i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(236,223,191,.4); }
+.punkte i.fertig { background: var(--green-light); border-color: var(--green-light); }
+.punkte i.jetzt { background: var(--green-light); border-color: var(--cream); box-shadow: 0 0 0 3px rgba(143,184,150,.3); width: 11px; height: 11px; }
+.schritt { font-size: 12px; color: var(--cream-dim); font-style: italic; }
 .preview { width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--cream); margin-top: 4px; }
 .preview img { width: 100%; height: 100%; object-fit: cover; }
 .preview a { display: block; height: 100%; }
@@ -73,7 +90,7 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
   <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
   <div class="links">
     <a href="gallery.html">Gallery</a>
-    <a href="request.html">Commissions</a>
+    <a href="request.html">Request</a>
     <a class="aktiv" href="queue.html">Queue</a>
     <a href="prices.html">Prices</a>
     <a href="contact.html">Contact</a>
@@ -83,20 +100,20 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
 
 <main>
   <h1>Commission <em>queue</em></h1>
-  <p class="sub">Here's where your commission is at right now ✦ Names are shortened to three letters, so look for yours!</p>
+  <p class="sub">Here's where your commission is at right now ✦ Names are shortened to three letters, so look for yours! Each piece usually takes <b>1–3 weeks</b>.</p>
   <div class="stand" id="stand">✦ Updated <b>–</b></div>
-  <div class="steps" aria-label="Steps">Steps: <span class="pill prog">Sketch</span><i>→</i><span class="pill prog">Lineart</span><i>→</i><span class="pill prog">Color</span><i>→</i><span class="pill prog">Shading</span><i>→</i><span class="pill done">Done</span></div>
+  <div class="steps" aria-label="Steps">Steps: <span class="pill prog">1 Sketch</span><i>→</i><span class="pill prog">2 Lineart</span><i>→</i><span class="pill prog">3 Color</span><i>→</i><span class="pill prog">4 Shading</span><i>→</i><span class="pill done">Done</span></div>
 
   <section class="q"><h2>Requested <span class="n" id="nReq">0</span></h2>
     <p class="note">Your request came in! I'll check it and message you about price and details.</p><div id="req"></div></section>
   <section class="q"><h2>Waitlist <span class="n" id="nWait">0</span></h2>
     <p class="note">You're on the list! I'll message you as soon as I start on yours.</p><div id="wait"></div></section>
   <section class="q"><h2>In progress <span class="n" id="nProg">0</span></h2>
-    <p class="note">I'm drawing these right now! The bar shows how far along each one is.</p><div id="prog"></div></section>
+    <p class="note">I'm drawing these right now! The dots show which step I'm on.</p><div id="prog"></div></section>
   <section class="q"><h2>Finished <span class="n" id="nDone">0</span></h2><div id="done"></div></section>
 </main>
 
-<footer>Want a spot in the queue? Message me on <a href="https://x.com/rexileinn" target="_blank" rel="noopener">X</a>, <a href="https://discord.com/users/650438038656385034" target="_blank" rel="noopener">Discord</a> or <a href="https://t.me/rexilein" target="_blank" rel="noopener">Telegram</a> ✦</footer>
+<footer>Want a spot in the queue? <a href="request.html">Request a commission ✦</a></footer>
 
 <!-- Die Daten schreibt _System/Tools/commissions-uebersicht.ps1 automatisch aus dem Commissions-Log -->
 <script>
@@ -106,7 +123,7 @@ const KLASSE = { req: 'req', wait: 'wait', prog: 'prog', done: 'done' };
 
 function karte(it, nr) {
   const ava = it.avatar ? `<img src="${esc(it.avatar)}" alt="" loading="lazy">` : STERN;
-  const bar = it.gruppe === 'prog' && it.schritt ? `<div class="bar" title="Step ${it.schritt} of ${it.von}"><i style="width:${Math.round(it.schritt / it.von * 100)}%"></i></div>` : '';
+  const bar = it.gruppe === 'prog' ? `<div class="punkte" aria-hidden="true">${Array.from({ length: it.von }, (_, k) => `<i class="${k + 1 < it.schritt ? 'fertig' : k + 1 === it.schritt ? 'jetzt' : ''}"></i>`).join('')}</div><div class="schritt">${it.schritt ? `Step ${it.schritt} of ${it.von}` : 'Just started'}</div>` : '';
   const prev = it.bild ? `<div class="preview"><a href="${esc(it.bild)}" target="_blank" rel="noopener"><img src="${esc(it.bild)}" alt="Finished commission for ${esc(it.code)}" loading="lazy"></a></div>` : '';
   const platz = it.gruppe === 'wait' ? `<span class="platz" title="Your spot on the waitlist">#${nr + 1}</span>` : '';
   return `<div class="card${it.gruppe === 'req' ? ' req' : ''}">${platz}<div class="ava">${ava}</div><div class="code">${esc(it.code)}</div>
@@ -116,10 +133,14 @@ let Q = { stand: '', items: [] };
 function fuelle(gruppe, id, leerText) {
   const l = Q.items.filter(x => x.gruppe === gruppe);
   document.getElementById('n' + id[0].toUpperCase() + id.slice(1)).textContent = l.length;
+  document.getElementById(id).closest('section').classList.toggle('leer-abschnitt', !l.length);
   document.getElementById(id).outerHTML = l.length ? `<div class="grid" id="${id}">${l.map((x, i) => karte(x, i)).join('')}</div>` : `<div class="leer" id="${id}">${leerText}</div>`;
 }
 function zeigeQueue() {
 Q = window.QUEUE || { stand: '', items: [] };
+const zaehler = {}, gesamt = {};
+Q.items.forEach(x => { if (x.code !== '???') gesamt[x.code] = (gesamt[x.code] || 0) + 1; });
+Q.items.forEach(x => { if (gesamt[x.code] > 1) { zaehler[x.code] = (zaehler[x.code] || 0) + 1; if (zaehler[x.code] > 1) x.code += '·' + zaehler[x.code]; } });
 fuelle('prog', 'prog', 'Nothing on the desk right now ✦');
 fuelle('req', 'req', 'No open requests right now ✦');
 fuelle('wait', 'wait','The waitlist is empty, so now is a great time to ask!');
