@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rexi ✦ request a commission</title>
+<meta name="description" content="Request a commission from rexi: tell me who you are, what you'd like and your idea, step by step.">
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+main { position: relative; z-index: 1; padding: 6vh 6vw 10vh; max-width: 860px; margin: 0 auto; }
+h1 { font-size: clamp(36px, 4.6vw, 56px); font-style: italic; font-weight: 700; line-height: 1.1; }
+h1 em { color: var(--green); }
+.sub { margin-top: 12px; color: var(--cream-dim); font-size: 18px; line-height: 1.5; max-width: 620px; }
+.formular { margin-top: 28px; border: 1.5px solid rgba(236,223,191,.35); border-radius: 24px; padding: 18px 22px 10px;
+  background: linear-gradient(180deg, #1d1a14, #110f0c); min-height: 420px; }
+.formular iframe { display: block; width: 100%; min-height: 380px; border: 0; }
+.laedt { color: var(--cream-dim); font-style: italic; padding: 30px 6px; }
+.notfall { margin-top: 18px; color: var(--cream-dim); font-size: 15px; line-height: 1.5; }
+.notfall a { text-decoration: underline; text-decoration-color: var(--green); }
+@media (max-width: 600px) { .formular { padding: 10px 10px 4px; border-radius: 18px; } }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+
+<nav>
+  <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
+  <div class="links">
+    <a href="gallery.html">Gallery</a>
+    <div class="dd"><a class="aktiv" href="commissions.html">Commissions</a><div class="dd-menu"><a href="commissions.html"><span>✦</span>Overview</a><a href="queue.html"><span>✦</span>Queue</a><a class="hier" href="request.html"><span>✦</span>Request</a></div></div>
+    <a href="prices.html">Prices</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="status">Commissions open</span>
+</nav>
+
+<main>
+  <h1>Request a <em>commission</em></h1>
+  <p class="sub">Just a few quick steps ✦ Tell me who you are, what you'd like and your idea. You'll see everything again before you send it.</p>
+
+  <div class="formular">
+    <!-- Tally-Formular 1WKzBM (Bearbeiten: https://tally.so/forms/1WKzBM/edit) -->
+    <iframe data-tally-src="https://tally.so/embed/1WKzBM?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+      loading="lazy" width="100%" height="420" title="Request a commission ✦"></iframe>
+  </div>
+  <p class="notfall">Form not showing up? <a href="https://tally.so/r/1WKzBM" target="_blank" rel="noopener">Open it here</a> or message me on the <a href="contact.html">contact page</a> ✦</p>
+</main>
+
+<script>
+// Tally-Einbettung: passt die Höhe des Formulars automatisch an
+var d = document, w = 'https://tally.so/widgets/embed.js';
+var v = function () { if (typeof Tally !== 'undefined') Tally.loadEmbeds(); else d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (e) { e.src = e.dataset.tallySrc; }); };
+if (typeof Tally !== 'undefined') v(); else if (d.querySelector('script[src="' + w + '"]') == null) { var s = d.createElement('script'); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s); }
+</script>
+<script src="nav.js?v=3"></script>
+</body>
+</html>
