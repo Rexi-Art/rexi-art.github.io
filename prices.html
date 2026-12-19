@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rexi ✦ prices</title>
 <meta name="description" content="rexi's commission prices: icons, halfbodies, fullbodies, reference sheets and stickers.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
 main { position: relative; z-index: 1; padding: 6vh 6vw 10vh; max-width: 1180px; margin: 0 auto; }
 h1 { font-size: clamp(36px, 4.6vw, 60px); font-style: italic; font-weight: 700; line-height: 1.1; }
@@ -50,10 +50,17 @@ h2::after { content: ""; flex: 1; height: 2px; background: var(--cream); opacity
 .alle button { font: inherit; font-size: 15px; font-style: italic; color: var(--cream-dim); background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(236,223,191,.3); }
 @media (prefers-reduced-motion: reduce) { .art[open] .inhalt { animation: none; } }
 
-/* Extras */
-.extras { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.chip { border: 1px solid rgba(236,223,191,.4); border-radius: 999px; padding: 8px 16px; font-size: 16px; background: rgba(12,11,9,.5); }
-.chip b { color: var(--green-light); font-weight: normal; margin-left: 6px; }
+/* Extras pro Art, im Dropdown */
+.extras { border-top: 1px solid rgba(236,223,191,.18); padding-top: 12px; }
+.extras h4 { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream-dim); font-weight: normal; margin-bottom: 6px; }
+.extras ul { list-style: none; display: grid; gap: 6px; padding: 0; margin: 0; }
+.extras li { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+.extras li b { color: var(--green-light); font-weight: normal; white-space: nowrap; }
+.menge { font-size: 16px; color: var(--cream); background: rgba(127,162,135,.12); border: 1px solid rgba(127,162,135,.5); border-radius: 12px; padding: 8px 12px; width: fit-content; }
+.bild.hat { cursor: zoom-in; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.bild.hat:hover { transform: scale(1.02); }
+.bild.hat::after { content: "⤢"; position: absolute; right: 10px; bottom: 8px; font-size: 18px; color: var(--cream); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.bild { position: relative; }
 
 /* Hinweis + Knopf */
 .hinweis { margin-top: 44px; border: 1.5px solid var(--green-light); border-radius: 20px; padding: 22px 26px;
@@ -90,11 +97,12 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
   <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
   <div class="links">
     <a href="gallery.html">Gallery</a>
-    <div class="dd"><a href="queue.html">Commissions</a><div class="dd-menu"><a href="queue.html"><span>✦</span>Queue</a><a href="request.html"><span>✦</span>Request</a></div></div>
+    <a href="request.html">Commissions</a>
+    <a href="queue.html">Queue</a>
     <a class="aktiv" href="prices.html">Prices</a>
     <a href="contact.html">Contact</a>
   </div>
-  <span class="status">Commissions open</span>
+  <a class="status" href="request.html" title="Request a commission">Commissions open</a>
 </nav>
 
 <main>
@@ -106,9 +114,6 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
   <h2>Specials</h2>
   <div class="arten" id="specials"></div>
   <div class="alle"><button id="alle-auf">Open all</button><button id="alle-zu">Close all</button></div>
-
-  <h2>Extras</h2>
-  <div class="extras" id="extras"></div>
 
   <div class="hinweis">
     <p>Not sure what fits your idea? No worries! <i>The exact price always depends on what you have in mind, so let's just talk about it. I'll tell you the price before anything starts, no surprises ✦</i></p>
@@ -124,18 +129,25 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
 <script>
 /* ===== Hier Preise und Bilder eintragen =====
    preis: z. B. "40 – 55 €" (leer lassen = "Price soon")
-   bild:  z. B. "bilder/preise/halfbody.webp" (leer lassen = Platzhalter) */
-const ARTEN = [
-  { id: 'icon',    name: 'Icon / Headshot', preis: '', bild: 'bilder/galerie/weihnachten-headshot.jpg', info: 'Head and shoulders, perfect for profile pictures.', gruppe: 'Characters' },
-  { id: 'half',    name: 'Halfbody',        preis: '', bild: 'bilder/galerie/sona-halfbody.png?v=2', info: 'From the head down to the waist.',                  gruppe: 'Characters' },
-  { id: 'full',    name: 'Fullbody',        preis: '', bild: '', info: 'Your whole character, head to toe.',                gruppe: 'Characters' },
-  { id: 'ref',     name: 'Reference Sheet', preis: '', bild: '', info: 'Front and back view plus details, colors and notes.', gruppe: 'Specials' },
-  { id: 'sticker', name: 'Sticker',         preis: '', bild: '', info: 'Cute chibi style with a white outline.',            gruppe: 'Specials' }
-];
-const EXTRAS = [
+   bild:  z. B. "bilder/preise/halfbody.webp" (leer lassen = Platzhalter)
+   extras: Aufpreise je Art, z. B. { name: 'Simple background', preis: '+ 5 €' } (leer lassen = "on request")
+   menge: optionaler Hinweis zur Anzahl, z. B. bei Stickern */
+const HINTERGRUND = [
   { name: 'Extra character',     preis: '' },
   { name: 'Simple background',   preis: '' },
   { name: 'Detailed background', preis: '' }
+];
+const ARTEN = [
+  { id: 'icon',    name: 'Icon / Headshot', preis: '', bild: 'bilder/galerie/weihnachten-headshot.jpg', info: 'Head and shoulders, perfect for profile pictures.', gruppe: 'Characters',
+    extras: HINTERGRUND.map(e => ({ ...e })) },
+  { id: 'half',    name: 'Halfbody',        preis: '', bild: 'bilder/galerie/sona-halfbody.png?v=2', info: 'From the head down to the waist.',                  gruppe: 'Characters',
+    extras: HINTERGRUND.map(e => ({ ...e })) },
+  { id: 'full',    name: 'Fullbody',        preis: '', bild: '', info: 'Your whole character, head to toe.',                gruppe: 'Characters',
+    extras: HINTERGRUND.map(e => ({ ...e })) },
+  { id: 'ref',     name: 'Reference Sheet', preis: '', bild: '', info: 'Front and back view plus details, colors and notes.', gruppe: 'Specials',
+    extras: [{ name: 'Extra character', preis: '' }, { name: 'Extra outfit or view', preis: '' }] },
+  { id: 'sticker', name: 'Sticker',         preis: '', bild: '', info: 'Cute chibi style with a white outline.',            gruppe: 'Specials',
+    extras: [{ name: 'Extra character on a sticker', preis: '' }], menge: 'Up to 30 stickers per order' }
 ];
 /* ============================================ */
 
@@ -152,6 +164,9 @@ function abschnitt(a) {
     : `<div class="bild"><div>${STERN}Example coming soon</div></div>`;
   return `<details class="art" id="${esc(a.id)}"><summary>${mini}<span class="name">${esc(a.name)}</span><span class="preis">${preis(a.preis)}</span><span class="pfeil">${PFEIL}</span></summary>` +
     `<div class="inhalt">${bild}<div class="text"><p class="info">${esc(a.info)}</p><p class="preiszeile">Price:<b>${preis(a.preis)}</b></p>` +
+    (a.menge ? `<p class="menge">✦ ${esc(a.menge)}</p>` : '') +
+    (a.extras && a.extras.length ? `<div class="extras"><h4>Extras for ${esc(a.name)}</h4><ul>` +
+      a.extras.map(e => `<li><span>+ ${esc(e.name)}</span><b>${e.preis ? esc(e.preis) : 'on request'}</b></li>`).join('') + `</ul></div>` : '') +
     `<a class="mehr" href="gallery.html">See more in my gallery ✦</a></div></div></details>`;
 }
 document.getElementById('characters').innerHTML = ARTEN.filter(a => a.gruppe === 'Characters').map(abschnitt).join('');
@@ -161,13 +176,20 @@ document.getElementById('alle-auf').onclick = () => alle(true);
 document.getElementById('alle-zu').onclick = () => alle(false);
 // Link wie prices.html#half öffnet direkt die passende Art
 if (location.hash) { const d = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d && d.matches('details')) { d.open = true; d.scrollIntoView({ block: 'center' }); } }
-document.getElementById('extras').innerHTML = EXTRAS.map(e => `<span class="chip">+ ${esc(e.name)}<b>${preis(e.preis)}</b></span>`).join('');
+// Beispielbild anklicken: Großansicht, mit Pfeilen durch alle Beispiele blättern
+const BEISPIELE = ARTEN.filter(a => a.bild).map(a => ({ bild: a.bild, alt: `Example ${a.name} by rexi`, titel: a.name, art: 'Example' }));
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('.bild.hat'); if (!b) return;
+  const id = b.closest('details').id;
+  Grossansicht.oeffnen(BEISPIELE, Math.max(0, ARTEN.filter(a => a.bild).findIndex(a => a.id === id)));
+});
 
 const zeilen = l => l.map(x => `<div class="zeile"><span>${esc(x.name)}</span><span>${preis(x.preis)}</span></div>`).join('');
 document.getElementById('liste').innerHTML =
   ['Characters', 'Specials'].map(g => `<div class="gruppe"><h3>${g}</h3>${zeilen(ARTEN.filter(a => a.gruppe === g))}</div>`).join('') +
-  `<div class="gruppe"><h3>Extras</h3>${zeilen(EXTRAS)}</div>`;
+  '';
 </script>
+<script src="grossansicht.js?v=1"></script>
 <script src="nav.js?v=4"></script>
 </body>
 </html>

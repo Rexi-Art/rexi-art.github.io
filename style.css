@@ -103,3 +103,53 @@ nav .links .dd-menu a span { color: var(--green-light); margin-right: 6px; }
    Die Startseite (.hero) passt sich schon selbst dem Fenster an und bleibt ausgenommen. Handys bleiben wie sie sind. */
 @media (min-width: 1000px) { main:not(.hero), body > footer { zoom: 1.15; } }
 @media (min-width: 1500px) { main:not(.hero), body > footer { zoom: 1.25; } }
+
+/* ---------- „Commissions open“ leuchtet (seit 2026-12-19) ----------
+   Der Status oben rechts ist jetzt ein Link zum Anfrageformular und glimmt sanft, damit man ihn sieht. */
+a.status { transition: background .2s, color .2s; animation: offen-glimmen 3.2s ease-in-out infinite; }
+a.status:hover { background: var(--green-light); color: var(--night); }
+a.status::before { display: inline-block; animation: offen-punkt 1.6s ease-in-out infinite; }
+@keyframes offen-glimmen { 0%, 100% { box-shadow: 0 0 0 0 rgba(127,162,135,0); } 50% { box-shadow: 0 0 14px 2px rgba(127,162,135,.45); } }
+@keyframes offen-punkt { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { a.status, a.status::before { animation: none; } }
+
+/* ---------- Großansicht zum Durchblättern (grossansicht.js, Galerie + Prices) ---------- */
+html.blick-auf { overflow: hidden; }
+.blick { position: fixed; inset: 0; z-index: 60; display: none; grid-template-columns: 70px minmax(0, 1fr) 70px; grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center; gap: 10px 8px; padding: 4vh 2vw 2.5vh; background: rgba(8, 7, 5, .93); backdrop-filter: blur(6px); cursor: zoom-out; }
+.blick.offen { display: grid; }
+.blick-bild { grid-column: 2; margin: 0; display: grid; gap: 12px; justify-items: center; align-content: center; min-height: 0; height: 100%; cursor: default; }
+.blick-bild img { max-width: 100%; max-height: calc(100vh - 4vh - 2.5vh - 150px); width: auto; height: auto; border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.blick-bild img.neu { animation: blick-rein .3s ease-out; }
+@keyframes blick-rein { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.blick-bild figcaption { font-style: italic; font-size: 18px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; justify-content: center; }
+.blick-bild figcaption b { color: var(--green-light); font-weight: normal; font-size: 15px; }
+.blick-bild figcaption span { color: var(--cream-dim); font-size: 14px; font-style: normal; }
+.blick-pfeil { width: 54px; height: 54px; justify-self: center; border-radius: 50%; border: 1.5px solid rgba(236, 223, 191, .55); background: rgba(12, 11, 9, .6);
+  color: var(--cream); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.blick-pfeil svg { width: 22px; height: 22px; }
+.blick-pfeil:hover { background: var(--cream); color: var(--night); transform: scale(1.08); }
+.blick-pfeil.links { grid-column: 1; grid-row: 1; } .blick-pfeil.rechts { grid-column: 3; grid-row: 1; }
+.blick-zu { position: absolute; top: 16px; right: 20px; z-index: 2; font: inherit; font-size: 28px; line-height: 1; color: var(--cream); background: none; border: 0; cursor: pointer; }
+.blick-leiste { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 10px; justify-content: center; overflow-x: auto; padding: 4px; cursor: default; }
+.blick-leiste button { flex: none; width: 64px; height: 64px; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: #1d1a14;
+  border: 2px solid transparent; opacity: .55; transition: opacity .2s, border-color .2s, transform .2s; }
+.blick-leiste button:hover { opacity: .9; transform: translateY(-2px); }
+.blick-leiste button.an { opacity: 1; border-color: var(--green-light); }
+.blick-leiste img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.blick.einzeln .blick-pfeil, .blick.einzeln .blick-leiste { display: none; }
+@media (max-width: 700px) {
+  .blick { grid-template-columns: 0 minmax(0, 1fr) 0; padding: 7vh 3vw 2vh; }
+  .blick-pfeil { position: absolute; bottom: calc(2vh + 84px); width: 44px; height: 44px; }
+  .blick-pfeil.links { left: 12px; } .blick-pfeil.rechts { right: 12px; }
+  .blick-leiste button { width: 52px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .blick-bild img.neu { animation: none; } }
+
+/* Handy: 5 Tabs (seit Queue eigener Tab ist) passen kompakter in eine Zeile */
+@media (max-width: 700px) {
+  nav { gap: 8px; padding-left: 3.5vw; padding-right: 3.5vw; } .logo { padding-right: 8px; } .sig { height: 30px; }
+  nav .links { gap: 7px; flex-wrap: nowrap; } nav .links a { font-size: 15px; } nav .links a.aktiv { font-size: 18px; padding: 0 6px 2px; }
+}
+@media (max-width: 380px) { nav .links { gap: 5px; } nav .links a { font-size: 13.5px; } nav .links a.aktiv { font-size: 16px; } }
