@@ -10,10 +10,12 @@
   pill.innerHTML = STERN;
   nav.appendChild(pill);
 
-  const logoText = nav.querySelector('.logo .sig');
+  // Logo: Unterschrift, notfalls das ganze Logo (damit die Pille nie wegen eines fehlenden Elements ausfällt)
+  const logoText = nav.querySelector('.logo .sig') || nav.querySelector('.logo');
   // Aktiver Tab: markierter Link, sonst (Startseite) der Name „rexi"
   const aktiv = nav.querySelector('.links a.aktiv') || logoText;
-  const ziele = [logoText, ...nav.querySelectorAll('.links a')];
+  if (!aktiv) return;
+  const ziele = [logoText, ...nav.querySelectorAll('.links a')].filter(Boolean);
   let drehung = 0;
 
   function lage(el) { return { x: el.offsetLeft, w: el.offsetWidth }; }
