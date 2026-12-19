@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rexi ✦ queue</title>
+<meta name="description" content="rexi's commission queue: waitlist, in progress and finished.">
+<link rel="stylesheet" href="style.css">
+<style>
+main { position: relative; z-index: 1; padding: 6vh 6vw 12vh; max-width: 1180px; margin: 0 auto; }
+h1 { font-size: clamp(36px, 4.6vw, 60px); font-style: italic; font-weight: 700; line-height: 1.1; }
+h1 em { color: var(--green); }
+.sub { margin-top: 12px; color: var(--cream-dim); font-size: 18px; line-height: 1.5; max-width: 640px; }
+.stand { margin-top: 18px; display: inline-flex; gap: 10px; align-items: center; font-style: italic; color: var(--cream-dim);
+  border: 1px solid rgba(236,223,191,.3); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
+.stand b { color: var(--cream); font-weight: normal; }
+
+/* Schritt-Legende */
+.steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 26px; font-size: 14px; color: var(--cream-dim); }
+.steps i { font-style: normal; opacity: .5; }
+
+/* Abschnitte */
+section.q { margin-top: 48px; }
+section.q h2 { display: flex; align-items: center; gap: 14px; font-size: 28px; font-style: italic; font-weight: 700; }
+section.q h2 .n { font-style: normal; font-size: 15px; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px;
+  display: grid; place-items: center; background: var(--cream); color: var(--ink); }
+section.q h2::after { content: ""; flex: 1; height: 2px; background: var(--cream); opacity: .35; }
+section.q p.note { margin-top: 8px; color: var(--cream-dim); font-style: italic; font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 18px; }
+.leer { margin-top: 18px; color: var(--cream-dim); font-style: italic; border: 1.5px dashed rgba(236,223,191,.3); border-radius: 18px; padding: 22px; text-align: center; }
+
+/* Karten */
+.card { position: relative; border: 1.5px solid rgba(236,223,191,.35); border-radius: 18px; padding: 16px 12px 14px;
+  background: linear-gradient(180deg, rgba(236,223,191,.06), rgba(12,11,9,.55)); display: grid; justify-items: center; gap: 8px;
+  text-align: center; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-3px); border-color: var(--cream); }
+.ava { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; background: var(--cream); color: var(--ink);
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 5px rgba(236,223,191,.35); display: grid; place-items: center; }
+.ava img { width: 100%; height: 100%; object-fit: cover; }
+.ava svg { width: 46%; height: 46%; }
+.code { font-size: 22px; letter-spacing: .12em; font-weight: 700; }
+.typ { font-size: 13px; color: var(--cream-dim); font-style: italic; line-height: 1.3; min-height: 1.3em; }
+.pill { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.wait { color: var(--cream-dim); }
+.pill.prog { color: var(--green-light); }
+.pill.done { color: var(--ink); background: var(--green-light); border-color: var(--green-light); }
+.bar { width: 80%; height: 4px; border-radius: 4px; background: rgba(236,223,191,.15); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green-light); border-radius: 4px; }
+.preview { width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--cream); margin-top: 4px; }
+.preview img { width: 100%; height: 100%; object-fit: cover; }
+.preview a { display: block; height: 100%; }
+
+footer { position: relative; z-index: 1; text-align: center; color: var(--cream-dim); font-style: italic; padding: 0 6vw 40px; font-size: 15px; }
+footer a { text-decoration: underline; text-decoration-color: var(--green); }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+  <i class="hang" style="left:6vw;height:12vh"></i><i class="hang" style="left:93vw;height:8vh"></i>
+  <span class="sparkle" style="left:88vw;top:20vh;width:26px;height:26px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+  <span class="sparkle" style="left:70vw;top:12vh;width:30px;height:30px;opacity:.8"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></span>
+  <span class="sparkle" style="left:3vw;bottom:8vh;width:34px;height:34px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+</div>
+
+<nav>
+  <a class="logo" href="index.html"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span>rexi</span></a>
+  <div class="links">
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#commissions">Commissions</a>
+    <a href="index.html#prices">Prices</a>
+    <a class="aktiv" href="queue.html">Queue</a>
+    <a href="https://x.com/rexileinn" target="_blank" rel="noopener">Contact</a>
+  </div>
+  <span class="status">Commissions open</span>
+</nav>
+
+<main>
+  <h1>Commission <em>queue</em></h1>
+  <p class="sub">Here's where your commission is at right now ✦ Names are shortened to three letters, so look for yours!</p>
+  <div class="stand" id="stand">✦ Updated <b>–</b></div>
+  <div class="steps" aria-label="Steps">Steps: <span class="pill prog">Sketch</span><i>→</i><span class="pill prog">Lineart</span><i>→</i><span class="pill prog">Color</span><i>→</i><span class="pill prog">Shading</span><i>→</i><span class="pill done">Done</span></div>
+
+  <section class="q"><h2>In progress <span class="n" id="nProg">0</span></h2><div id="prog"></div></section>
+  <section class="q"><h2>Waitlist <span class="n" id="nWait">0</span></h2>
+    <p class="note">You're on the list! I'll message you as soon as I start on yours.</p><div id="wait"></div></section>
+  <section class="q"><h2>Finished <span class="n" id="nDone">0</span></h2><div id="done"></div></section>
+</main>
+
+<footer>Want a spot in the queue? Message me on <a href="https://x.com/rexileinn" target="_blank" rel="noopener">X</a>, <a href="https://discord.com/users/650438038656385034" target="_blank" rel="noopener">Discord</a> or <a href="https://t.me/rexilein" target="_blank" rel="noopener">Telegram</a> ✦</footer>
+
+<!-- Die Daten schreibt _System/Tools/commissions-uebersicht.ps1 automatisch aus dem Commissions-Log -->
+<script src="queue-daten.js"></script>
+<script>
+const Q = window.QUEUE || { stand: '', items: [] };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const STERN = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
+const KLASSE = { wait: 'wait', prog: 'prog', done: 'done' };
+
+function karte(it) {
+  const ava = it.avatar ? `<img src="${esc(it.avatar)}" alt="" loading="lazy">` : STERN;
+  const bar = it.gruppe === 'prog' && it.schritt ? `<div class="bar" title="Step ${it.schritt} of ${it.von}"><i style="width:${Math.round(it.schritt / it.von * 100)}%"></i></div>` : '';
+  const prev = it.bild ? `<div class="preview"><a href="${esc(it.bild)}" target="_blank" rel="noopener"><img src="${esc(it.bild)}" alt="Finished commission for ${esc(it.code)}" loading="lazy"></a></div>` : '';
+  return `<div class="card"><div class="ava">${ava}</div><div class="code">${esc(it.code)}</div>
+    <div class="typ">${esc(it.typ)}</div><span class="pill ${KLASSE[it.gruppe]}">${esc(it.label)}</span>${bar}${prev}</div>`;
+}
+function fuelle(gruppe, id, leerText) {
+  const l = Q.items.filter(x => x.gruppe === gruppe);
+  document.getElementById('n' + id[0].toUpperCase() + id.slice(1)).textContent = l.length;
+  document.getElementById(id).outerHTML = l.length ? `<div class="grid" id="${id}">${l.map(karte).join('')}</div>` : `<div class="leer" id="${id}">${leerText}</div>`;
+}
+fuelle('prog', 'prog', 'Nothing on the desk right now ✦');
+fuelle('wait', 'wait', 'The waitlist is empty, so now is a great time to ask!');
+fuelle('done', 'done', 'No finished pieces yet, the first ones are on their way ✦');
+if (Q.stand) document.querySelector('#stand b').textContent = new Date(Q.stand).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+</script>
+</body>
+</html>

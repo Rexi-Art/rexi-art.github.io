@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rexi ✦ art & commissions</title>
+<meta name="description" content="rexi – digital art, reference sheets & commissions.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---------- Hero ----------
+   Alles skaliert mit --u: 1vw, aber nie mehr als die Fensterhöhe erlaubt (16:9).
+   So passt die Startseite auf jedem Bildschirm genau in ein Fenster. */
+.hero { --u: min(1vw, 1.78vh); height: calc(100vh - 66px); min-height: 520px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 2vw;
+  padding: 0 max(6vw, calc((100vw - 1700px) / 2)); position: relative; z-index: 1; overflow: hidden; }
+.hero > section { align-self: center; padding-bottom: 2vh; }
+h1 { font-size: max(34px, calc(var(--u) * 5.2)); font-style: italic; font-weight: 700; line-height: 1.1; }
+h1 em { color: var(--green); }
+.intro { margin-top: calc(var(--u) * 1.3); max-width: calc(var(--u) * 38); font-size: max(15px, calc(var(--u) * 1.3)); line-height: 1.55; color: var(--cream-dim); }
+.tiles { display: flex; gap: calc(var(--u) * 1.8); margin-top: calc(var(--u) * 3); flex-wrap: wrap; }
+.tile { width: max(84px, calc(var(--u) * 10)); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: calc(var(--u) * .7); }
+.tile b { white-space: nowrap; font-style: italic; font-size: max(14px, calc(var(--u) * 1.25)); }
+.tile .box { width: 100%; aspect-ratio: 1; border-radius: 18%; background: var(--cream); display: grid; place-items: center;
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 5px rgba(236,223,191,.25); transition: transform .2s, box-shadow .2s; }
+.tile .box svg { width: 62%; height: 62%; color: var(--ink); }
+.tile:hover .box { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 0 0 3px var(--night), 0 0 0 5px var(--green-light), 0 10px 30px rgba(236,223,191,.15); }
+.socials { display: flex; gap: calc(var(--u) * .8); margin-top: calc(var(--u) * 2.4); align-items: center; }
+.socials a { width: max(38px, calc(var(--u) * 3)); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--cream); display: grid; place-items: center; transition: background .2s, color .2s, transform .2s; }
+.socials a svg { width: 45%; height: 45%; }
+.socials a[hidden] { display: none; }
+.socials a:hover { background: var(--cream); color: var(--ink); transform: translateY(-2px); }
+.socials .handle { font-style: italic; color: var(--cream-dim); font-size: max(14px, calc(var(--u) * 1.15)); }
+.underline { display: flex; align-items: center; gap: 12px; margin-top: calc(var(--u) * 2.8); }
+.underline svg { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); color: var(--cream); }
+.underline i { flex: 1; max-width: calc(var(--u) * 38); height: 2px; background: var(--cream); opacity: .8; }
+
+/* Charakter rechts: freigestellt, steht unten auf den Wolken, schwebt leicht */
+.art { align-self: center; justify-self: center; height: min(calc(var(--u) * 46), calc(100vh - 66px - 6vh)); }
+.char { display: block; height: 100%; width: auto; filter: drop-shadow(0 0 28px rgba(236,223,191,.16)) drop-shadow(0 24px 40px rgba(0,0,0,.5));
+  animation: schweben 6s ease-in-out infinite; }
+@keyframes schweben { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) { .char { animation: none; } }
+
+/* Handy: untereinander, Charakter oben */
+@media (max-width: 700px) {
+  .hero { --u: 3.2vw; height: auto; min-height: 0; grid-template-columns: 1fr; padding: 4vh 6vw 8vh; gap: 2vh; }
+  .art { order: -1; height: 46vh; align-self: center; margin: 0; }
+  .tile { width: 24vw; } .tiles { gap: 4vw; }
+  h1 { font-size: 30px; }
+}</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+  <i class="hang" style="left:6vw;height:16vh"></i><i class="hang" style="left:93vw;height:9vh"></i>
+  <span class="sparkle" style="left:2.2vw;top:46vh;width:26px;height:26px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+  <span class="sparkle" style="left:92.4vw;top:8vh;width:22px;height:22px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+  <span class="sparkle" style="left:72vw;top:17vh;width:26px;height:26px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+  <span class="sparkle" style="left:54vw;top:16vh;width:34px;height:34px;opacity:.8"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></span>
+  <span class="sparkle" style="left:60vw;top:50vh;width:16px;height:16px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+  <span class="sparkle" style="left:3vw;bottom:6vh;width:40px;height:40px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
+</div>
+
+<nav>
+  <a class="logo" href="#"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span>rexi</span></a>
+  <div class="links">
+    <a href="#gallery">Gallery</a>
+    <a href="#commissions">Commissions</a>
+    <a href="#prices">Prices</a>
+    <a href="queue.html">Queue</a>
+    <a href="https://x.com/rexileinn" target="_blank" rel="noopener">Contact</a>
+  </div>
+  <span class="status">Commissions open</span>
+</nav>
+
+<main class="hero">
+  <section>
+    <h1>A little glimpse<br>into <em>my</em> art</h1>
+    <p class="intro">Hi, I'm rexi! ✦ I draw characters, reference sheets and cozy little doodles. Commissions are open, so tell me about your character and let's make something cool together.</p>
+
+    <div class="tiles">
+      <a class="tile" href="#gallery"><span class="box">
+        <!-- Palette + Pinsel -->
+        <svg viewBox="0 0 64 64" fill="currentColor"><path d="M31 8C16 8 5 18 5 31c0 12 10 21 22 21 4 0 6-2 6-5 0-2-1-3-1-5 0-3 2-5 5-5h6c8 0 14-5 14-13C57 15 45 8 31 8zm-15 25a4 4 0 110-8 4 4 0 010 8zm6-11a4 4 0 110-8 4 4 0 010 8zm11-3a4 4 0 110-8 4 4 0 010 8zm10 6a4 4 0 110-8 4 4 0 010 8z"/><path d="M58 40l3 3-15 17c-2 2-5 2-6 0 0-2 1-4 3-5z"/><circle cx="54" cy="10" r="2"/><path d="M8 52l1.5 3.5L13 57l-3.5 1.5L8 62l-1.5-3.5L3 57l3.5-1.5z"/></svg>
+      </span><b>Gallery</b></a>
+
+      <a class="tile" href="#commissions"><span class="box">
+        <!-- Brief mit Stern -->
+        <svg viewBox="0 0 64 64" fill="currentColor"><path d="M6 18c0-3 2-5 5-5h42c3 0 5 2 5 5v28c0 3-2 5-5 5H11c-3 0-5-2-5-5zm5 1v1l21 15 21-15v-1z"/><path d="M32 2l2.2 5 5.3.5-4 3.6 1.2 5.2L32 13.6l-4.7 2.7 1.2-5.2-4-3.6 5.3-.5z"/><path d="M52 52l1.5 3.5L57 57l-3.5 1.5L52 62l-1.5-3.5L47 57l3.5-1.5z"/><circle cx="9" cy="58" r="2"/></svg>
+      </span><b>Commissions</b></a>
+
+      <a class="tile" href="#prices"><span class="box">
+        <!-- Preisschild mit Mond -->
+        <svg viewBox="0 0 64 64" fill="currentColor"><path d="M30 6h22c3 0 5 2 5 5v22L30 60c-2 2-5 2-7 0L6 43c-2-2-2-5 0-7zm16 7a5 5 0 100 10 5 5 0 000-10z"/><path fill="#ecdfbf" d="M30 30a8 8 0 1011 9 6.5 6.5 0 01-11-9z"/><circle cx="12" cy="12" r="2"/><path d="M14 22l1.2 2.8L18 26l-2.8 1.2L14 30l-1.2-2.8L10 26l2.8-1.2z"/></svg>
+      </span><b>Prices</b></a>
+    </div>
+
+    <div class="socials" id="contact">
+      <span class="handle">find me on</span>
+      <a href="https://x.com/rexileinn" target="_blank" rel="noopener" title="X / Twitter: @rexileinn" aria-label="X / Twitter: @rexileinn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2h3.3l-7.2 8.3L22.4 22h-6.6l-5.2-6.8L4.6 22H1.3l7.7-8.8L1 2h6.8l4.7 6.2zM16.6 20h1.8L7 3.9H5z"/></svg></a>
+      <a href="#" title="Instagram" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://discord.com/users/650438038656385034" target="_blank" rel="noopener" title="Discord: rexilein" aria-label="Discord: rexilein"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A17 17 0 0015 4l-.6 1.1a15.6 15.6 0 00-4.8 0L9 4a17 17 0 00-4.3 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 005.2 2.6l1.1-1.8a11 11 0 01-1.7-.8l.4-.3a12.2 12.2 0 0010.8 0l.4.3-1.7.8 1.1 1.8a17 17 0 005.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></a>
+      <a href="https://t.me/rexilein" target="_blank" rel="noopener" title="Telegram: @rexilein" aria-label="Telegram: @rexilein"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6L2.9 10.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.7zM8.6 13.3l9.3-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.3z"/></svg></a>
+    </div>
+
+    <div class="underline" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><i></i></div>
+  </section>
+
+  <div class="art">
+    <img class="char" src="bilder/charakter.png" alt="rexi's character: a brown dog in an olive hoodie with a star tag, winking">
+  </div>
+</main>
+
+</body>
+</html>
