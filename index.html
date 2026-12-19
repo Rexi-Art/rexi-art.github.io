@@ -59,7 +59,7 @@ h1 em { color: var(--green); }
 }
 /* ---------- Funkeln im Hintergrund (dezent, hinter Schrift und Bild) ----------
    Kleine Punkte und Sternchen, die zufällig verteilt sanft auf- und abglimmen. Erzeugt vom Skript unten. */
-.funkeln { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.funkeln { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
 .funkeln i { position: absolute; border-radius: 50%; background: var(--cream); opacity: 0;
   box-shadow: 0 0 8px 1px rgba(236, 223, 191, .7); animation: glimmen var(--d) ease-in-out var(--w) infinite; }
 .funkeln b { position: absolute; color: var(--cream); opacity: 0; filter: drop-shadow(0 0 6px rgba(236, 223, 191, .8));
@@ -70,13 +70,19 @@ h1 em { color: var(--green); }
 .funkeln b.blitz { animation: blitzen var(--d) ease-in-out var(--w) infinite; filter: drop-shadow(0 0 10px rgba(236, 223, 191, .9)); }
 @keyframes blitzen { 0%, 78%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
   86% { opacity: var(--o); transform: scale(1) rotate(20deg); } 92% { opacity: calc(var(--o) * .6); transform: scale(.85) rotate(35deg); } }
-/* Glanz: die Sterne, die im Hintergrundbild gemalt sind, leuchten abwechselnd auf (Lichthof + kurzer Strahlenkranz) */
-.funkeln s { position: absolute; transform: translate(-50%, -50%); opacity: 0; mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(255, 246, 220, .95) 0%, rgba(236, 223, 191, .45) 22%, rgba(236, 223, 191, .12) 45%, transparent 70%);
-  border-radius: 50%; animation: aufleuchten var(--d) ease-in-out var(--w) infinite; }
-.funkeln s svg { position: absolute; inset: 0; width: 100%; height: 100%; color: #fff6dc; opacity: .85; }
-@keyframes aufleuchten { 0%, 55%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
-  72% { opacity: var(--o); transform: translate(-50%, -50%) scale(1); } 82% { opacity: calc(var(--o) * .55); transform: translate(-50%, -50%) scale(.9); } }
+/* Glanz: die Sterne, die im Hintergrundbild gemalt sind, leuchten abwechselnd auf.
+   Kein aufgelegtes Symbol: ein Ausschnitt des Bildes selbst wird hell gefiltert, so leuchtet genau die gemalte Form.
+   Dunkler Himmel wird dabei schwarz und verschwindet (screen), nur Linien und Flächen des Sterns strahlen. */
+.funkeln s { position: absolute; opacity: 0; mix-blend-mode: screen; background-repeat: no-repeat;
+  filter: brightness(.7) contrast(5) saturate(.45);
+  -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%);
+  animation: aufleuchten var(--d) ease-in-out var(--w) infinite; }
+/* weiches Nachglühen derselben Form */
+.funkeln s::after { content: ""; position: absolute; inset: 0; background: inherit; filter: blur(var(--b, 3px)) brightness(var(--g, 2)); opacity: 1; }
+/* gefüllte große Sterne: zusätzlich ein zarter Lichthof */
+.funkeln s.hof::before { content: ""; position: absolute; inset: 18%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 214, .35), transparent 70%); }
+@keyframes aufleuchten { 0%, 55%, 100% { opacity: 0; } 72% { opacity: var(--o); } 82% { opacity: calc(var(--o) * .55); } }
 @media (prefers-reduced-motion: reduce) { .funkeln i, .funkeln b { animation: none; opacity: calc(var(--o) * .5); } .funkeln b.blitz, .funkeln s { display: none; } }
 </style>
 </head>
@@ -167,28 +173,32 @@ h1 em { color: var(--green); }
     b.style.setProperty('--d', z(7, 14).toFixed(1) + 's'); b.style.setProperty('--w', (-z(0, 14)).toFixed(1) + 's'); }
 
   // Glanz auf den gemalten Sternen im Hintergrundbild (1672 x 941, "cover" + mittig wie in .sky)
-  // [x, y] als Anteil der Bildbreite/-höhe, g = Größe im Bild in Pixeln, k = 1: großer Stern mit Strahlenkranz
+  // [x, y] = Mitte als Anteil der Bildbreite/-höhe, g = Größe im Bild in Pixeln,
+  // k: 2 = Umriss-Stern (nur die Linie leuchtet), 1 = großer gefüllter Stern (mit Lichthof), 0 = kleiner Funkler/Punkt
   const BILD = [1672, 941];
   const GEMALT = [
-    [.0392, .2135, 47, 1], [.9559, .2663, 38, 1], [.583, .552, 40, 1], [.7347, .4678, 34, 1], [.915, .0568, 29, 1],
-    [.453, .378, 34, 1], [.551, .190, 28, 1], [.0601, .059, 18, 0], [.094, .156, 14, 0], [.719, .177, 22, 1],
-    [.5927, .4089, 21, 0], [.6795, .583, 14, 0], [.4001, .1905, 12, 0], [.447, .733, 26, 1], [.168, .698, 16, 0],
-    [.034, .936, 18, 0], [.6098, .1547, 8, 0], [.7039, .0397, 8, 0], [.7236, .0884, 8, 0], [.2474, .3292, 8, 0],
-    [.3628, .4701, 7, 0], [.4249, .0388, 7, 0], [.3227, .1504, 7, 0], [.4812, .2826, 7, 0], [.456, .5425, 7, 0],
-    [.18, .2373, 6, 0], [.1756, .1232, 6, 0], [.1081, .0385, 6, 0], [.1859, .4704, 6, 0], [.3182, .4979, 6, 0],
-    [.2327, .1735, 6, 0], [.5706, .2587, 7, 0]
+    [.9559, .2663, 80, 1], [.583, .550, 70, 1], [.453, .371, 62, 2], [.552, .176, 52, 2],
+    [.0392, .2135, 54, 0], [.7347, .4678, 46, 0], [.915, .0568, 42, 0], [.719, .177, 34, 0], [.447, .733, 36, 0],
+    [.0601, .059, 22, 0], [.094, .156, 18, 0], [.5927, .4089, 24, 0], [.6795, .583, 18, 0], [.4001, .1905, 16, 0],
+    [.168, .698, 20, 0], [.034, .936, 22, 0], [.6098, .1547, 10, 0], [.7039, .0397, 10, 0], [.7236, .0884, 10, 0],
+    [.2474, .3292, 10, 0], [.3628, .4701, 9, 0], [.4249, .0388, 9, 0], [.3227, .1504, 9, 0], [.4812, .2826, 9, 0],
+    [.456, .5425, 9, 0], [.18, .2373, 8, 0], [.1756, .1232, 8, 0], [.1081, .0385, 8, 0], [.1859, .4704, 8, 0],
+    [.3182, .4979, 8, 0], [.2327, .1735, 8, 0], [.5706, .2587, 9, 0]
   ];
-  const STRAHL = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5l.5 7 7 .5-7 .5-.5 7-.5-7-7-.5 7-.5z"/></svg>';
   const glanz = GEMALT.map(([fx, fy, g, k]) => {
-    const s = document.createElement('s'); if (k) s.innerHTML = STRAHL;
-    s.style.cssText = `--d:${z(5, 11).toFixed(1)}s;--w:${(-z(0, 11)).toFixed(1)}s;--o:${(k ? z(.75, 1) : z(.55, .85)).toFixed(2)}`;
+    const s = document.createElement('s'); if (k === 1) s.className = 'hof';
+    s.style.cssText = `--d:${z(5, 11).toFixed(1)}s;--w:${(-z(0, 11)).toFixed(1)}s;--o:${(k ? z(.8, 1) : z(.6, .9)).toFixed(2)};` +
+      `--b:${k === 2 ? 3 : 2}px;--g:${k === 2 ? 2.6 : k ? 1.7 : 1.5};background-image:url("bilder/hintergrund.webp")`;
     box.appendChild(s); return [s, fx, fy, g, k];
   });
   const lege = () => {
-    const f = Math.max(innerWidth / BILD[0], innerHeight / BILD[1]);
-    const ox = (innerWidth - BILD[0] * f) / 2, oy = (innerHeight - BILD[1] * f) / 2;
-    for (const [s, fx, fy, g, k] of glanz) { const d = Math.max(k ? 34 : 16, g * f * (k ? 3.2 : 2.6));
-      s.style.left = (ox + fx * BILD[0] * f) + 'px'; s.style.top = (oy + fy * BILD[1] * f) + 'px'; s.style.width = s.style.height = d + 'px'; }
+    const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight, f = Math.max(vw / BILD[0], vh / BILD[1]);
+    const bw = BILD[0] * f, bh = BILD[1] * f, ox = (vw - bw) / 2, oy = (vh - bh) / 2;
+    for (const [s, fx, fy, g, k] of glanz) {
+      const d = Math.max(14, g * f * (k === 0 ? 2 : 1.5)), x = ox + fx * bw - d / 2, y = oy + fy * bh - d / 2;
+      Object.assign(s.style, { left: x + 'px', top: y + 'px', width: d + 'px', height: d + 'px',
+        backgroundSize: `${bw}px ${bh}px`, backgroundPosition: `${ox - x}px ${oy - y}px` });
+    }
   };
   lege(); addEventListener('resize', lege);
 })();
