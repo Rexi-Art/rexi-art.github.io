@@ -70,7 +70,14 @@ h1 em { color: var(--green); }
 .funkeln b.blitz { animation: blitzen var(--d) ease-in-out var(--w) infinite; filter: drop-shadow(0 0 10px rgba(236, 223, 191, .9)); }
 @keyframes blitzen { 0%, 78%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
   86% { opacity: var(--o); transform: scale(1) rotate(20deg); } 92% { opacity: calc(var(--o) * .6); transform: scale(.85) rotate(35deg); } }
-@media (prefers-reduced-motion: reduce) { .funkeln i, .funkeln b { animation: none; opacity: calc(var(--o) * .5); } .funkeln b.blitz { display: none; } }
+/* Glanz: die Sterne, die im Hintergrundbild gemalt sind, leuchten abwechselnd auf (Lichthof + kurzer Strahlenkranz) */
+.funkeln s { position: absolute; transform: translate(-50%, -50%); opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 246, 220, .95) 0%, rgba(236, 223, 191, .45) 22%, rgba(236, 223, 191, .12) 45%, transparent 70%);
+  border-radius: 50%; animation: aufleuchten var(--d) ease-in-out var(--w) infinite; }
+.funkeln s svg { position: absolute; inset: 0; width: 100%; height: 100%; color: #fff6dc; opacity: .85; }
+@keyframes aufleuchten { 0%, 55%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  72% { opacity: var(--o); transform: translate(-50%, -50%) scale(1); } 82% { opacity: calc(var(--o) * .55); transform: translate(-50%, -50%) scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .funkeln i, .funkeln b { animation: none; opacity: calc(var(--o) * .5); } .funkeln b.blitz, .funkeln s { display: none; } }
 </style>
 </head>
 <body>
@@ -158,6 +165,32 @@ h1 em { color: var(--green); }
   // ab und zu aufblitzende größere Sterne (lange Pause, kurzer Glanz)
   for (let i = 0; i < blitze; i++) { const b = document.createElement('b'); b.className = 'blitz'; b.innerHTML = STERN; setze(b, z(16, 30), z(.7, 1));
     b.style.setProperty('--d', z(7, 14).toFixed(1) + 's'); b.style.setProperty('--w', (-z(0, 14)).toFixed(1) + 's'); }
+
+  // Glanz auf den gemalten Sternen im Hintergrundbild (1672 x 941, "cover" + mittig wie in .sky)
+  // [x, y] als Anteil der Bildbreite/-höhe, g = Größe im Bild in Pixeln, k = 1: großer Stern mit Strahlenkranz
+  const BILD = [1672, 941];
+  const GEMALT = [
+    [.0392, .2135, 47, 1], [.9559, .2663, 38, 1], [.583, .552, 40, 1], [.7347, .4678, 34, 1], [.915, .0568, 29, 1],
+    [.453, .378, 34, 1], [.551, .190, 28, 1], [.0601, .059, 18, 0], [.094, .156, 14, 0], [.719, .177, 22, 1],
+    [.5927, .4089, 21, 0], [.6795, .583, 14, 0], [.4001, .1905, 12, 0], [.447, .733, 26, 1], [.168, .698, 16, 0],
+    [.034, .936, 18, 0], [.6098, .1547, 8, 0], [.7039, .0397, 8, 0], [.7236, .0884, 8, 0], [.2474, .3292, 8, 0],
+    [.3628, .4701, 7, 0], [.4249, .0388, 7, 0], [.3227, .1504, 7, 0], [.4812, .2826, 7, 0], [.456, .5425, 7, 0],
+    [.18, .2373, 6, 0], [.1756, .1232, 6, 0], [.1081, .0385, 6, 0], [.1859, .4704, 6, 0], [.3182, .4979, 6, 0],
+    [.2327, .1735, 6, 0], [.5706, .2587, 7, 0]
+  ];
+  const STRAHL = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5l.5 7 7 .5-7 .5-.5 7-.5-7-7-.5 7-.5z"/></svg>';
+  const glanz = GEMALT.map(([fx, fy, g, k]) => {
+    const s = document.createElement('s'); if (k) s.innerHTML = STRAHL;
+    s.style.cssText = `--d:${z(5, 11).toFixed(1)}s;--w:${(-z(0, 11)).toFixed(1)}s;--o:${(k ? z(.75, 1) : z(.55, .85)).toFixed(2)}`;
+    box.appendChild(s); return [s, fx, fy, g, k];
+  });
+  const lege = () => {
+    const f = Math.max(innerWidth / BILD[0], innerHeight / BILD[1]);
+    const ox = (innerWidth - BILD[0] * f) / 2, oy = (innerHeight - BILD[1] * f) / 2;
+    for (const [s, fx, fy, g, k] of glanz) { const d = Math.max(k ? 34 : 16, g * f * (k ? 3.2 : 2.6));
+      s.style.left = (ox + fx * BILD[0] * f) + 'px'; s.style.top = (oy + fy * BILD[1] * f) + 'px'; s.style.width = s.style.height = d + 'px'; }
+  };
+  lege(); addEventListener('resize', lege);
 })();
 </script>
 <script src="nav.js?v=4"></script>
