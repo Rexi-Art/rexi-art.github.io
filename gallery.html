@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rexi ✦ gallery</title>
 <meta name="description" content="rexi's art gallery: headshots, halfbodies, fullbodies, reference sheets and stickers.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 main { position: relative; z-index: 1; padding: 6vh 6vw 10vh; max-width: 1180px; margin: 0 auto; }
 h1 { font-size: clamp(36px, 4.6vw, 60px); font-style: italic; font-weight: 700; line-height: 1.1; }
@@ -60,9 +60,8 @@ footer a { text-decoration: underline; text-decoration-color: var(--green); }
   <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
   <div class="links">
     <a class="aktiv" href="gallery.html">Gallery</a>
-    <a href="index.html#commissions">Commissions</a>
+    <div class="dd"><a href="commissions.html">Commissions</a><div class="dd-menu"><a href="commissions.html"><span>✦</span>Overview</a><a href="queue.html"><span>✦</span>Queue</a></div></div>
     <a href="prices.html">Prices</a>
-    <a href="queue.html">Queue</a>
     <a href="contact.html">Contact</a>
   </div>
   <span class="status">Commissions open</span>
@@ -132,6 +131,6 @@ const schliessen = () => gross.classList.remove('offen');
 gross.addEventListener('click', schliessen);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') schliessen(); });
 </script>
-<script src="nav.js?v=2"></script>
+<script src="nav.js?v=3"></script>
 </body>
 </html>

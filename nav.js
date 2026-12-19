@@ -13,12 +13,24 @@
   // Logo: Unterschrift, notfalls das ganze Logo (damit die Pille nie wegen eines fehlenden Elements ausfällt)
   const logoText = nav.querySelector('.logo .sig') || nav.querySelector('.logo');
   // Aktiver Tab: markierter Link, sonst (Startseite) der Name „rexi"
-  const aktiv = nav.querySelector('.links a.aktiv') || logoText;
+  // Nur die Haupt-Tabs (nicht die Einträge im Commissions-Dropdown)
+  const HAUPT = '.links > a, .links > .dd > a';
+  const aktiv = [...nav.querySelectorAll(HAUPT)].find(a => a.classList.contains('aktiv')) || logoText;
   if (!aktiv) return;
-  const ziele = [logoText, ...nav.querySelectorAll('.links a')].filter(Boolean);
+  const ziele = [logoText, ...nav.querySelectorAll(HAUPT)].filter(Boolean);
   let drehung = 0;
 
-  function lage(el) { return { x: el.offsetLeft, w: el.offsetWidth }; }
+  // Position relativ zur Leiste (auch wenn der Link in der Dropdown-Hülle steckt)
+  function lage(el) { let x = 0, n = el; while (n && n !== nav) { x += n.offsetLeft; n = n.offsetParent; } return { x, w: el.offsetWidth }; }
+
+  // Dropdown am Handy: erstes Antippen öffnet das Menü, zweites folgt dem Link
+  const ohneHover = matchMedia('(hover: none)');
+  nav.querySelectorAll('.dd').forEach(dd => {
+    dd.firstElementChild.addEventListener('click', e => {
+      if (ohneHover.matches && !dd.classList.contains('offen')) { e.preventDefault(); e.stopPropagation(); dd.classList.add('offen'); }
+    });
+  });
+  document.addEventListener('click', e => nav.querySelectorAll('.dd.offen').forEach(dd => { if (!dd.contains(e.target)) dd.classList.remove('offen'); }));
   function setze(p, sofort) {
     if (sofort) { pill.style.transition = 'none'; pill.firstChild.style.transition = 'none'; }
     const alt = parseFloat(pill.dataset.x || p.x);

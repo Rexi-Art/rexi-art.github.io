@@ -72,6 +72,22 @@ nav .links a { font-family: "Caveat", var(--serif); font-style: normal; font-wei
 nav .links a.aktiv { color: var(--ink); background: var(--green-light); text-shadow: none; font-weight: 700; font-size: 33px;
   line-height: 1.1; padding: 0 14px 2px; border-radius: 999px; box-shadow: 0 0 14px rgba(127,162,135,.45); }
 nav .links a.aktiv:hover { color: var(--ink); }
+/* Dropdown unter „Commissions": Overview + Queue (Maus drauf; am Handy antippen) */
+.dd { position: relative; display: inline-block; }
+.dd > a::after { content: ""; display: inline-block; width: .32em; height: .32em; margin: 0 0 .18em .32em; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .7; transition: transform .25s; }
+nav .links .dd > a:hover { transform: scale(1.1); }  /* sonst überdeckt der große Tab beim Hovern die Nachbarn */
+.dd:hover > a::after, .dd.offen > a::after { transform: rotate(225deg) translate(-2px, -2px); }
+.dd-menu { position: absolute; top: calc(100% + 12px); left: 50%; z-index: 10; min-width: 172px; display: grid; gap: 2px; padding: 8px;
+  border: 1.5px solid rgba(236,223,191,.35); border-radius: 18px; background: rgba(18,16,12,.97); box-shadow: 0 14px 34px rgba(0,0,0,.55);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity .2s, transform .25s cubic-bezier(.3, 1.4, .5, 1), visibility .2s; }
+.dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }  /* Brücke, damit das Menü beim Runterfahren offen bleibt */
+.dd:hover .dd-menu, .dd:focus-within .dd-menu, .dd.offen .dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+nav .links .dd-menu a { display: block; transform: none; font-size: 22px; padding: 4px 14px 6px; border-radius: 12px; white-space: nowrap;
+  background: none; color: var(--cream); box-shadow: none; font-weight: 500; line-height: 1.2; }
+nav .links .dd-menu a:hover { background: rgba(127,162,135,.2); color: var(--green-light); transform: none; }
+nav .links .dd-menu a.hier { color: var(--green-light); font-weight: 700; }
+nav .links .dd-menu a span { color: var(--green-light); margin-right: 6px; }
 .status { margin-left: auto; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px;
   border: 1px solid var(--green-light); border-radius: 999px; color: var(--green-light); white-space: nowrap; }
 .status::before { content: "●"; margin-right: 6px; }
