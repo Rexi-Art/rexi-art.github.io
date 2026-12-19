@@ -56,7 +56,18 @@ h1 em { color: var(--green); }
   .art { order: -1; height: 46vh; align-self: center; margin: 0; }
   .tile { width: 24vw; } .tiles { gap: 4vw; }
   h1 { font-size: 30px; } .tag-bild { height: 110px; }
-}</style>
+}
+/* ---------- Funkeln im Hintergrund (dezent, hinter Schrift und Bild) ----------
+   Kleine Punkte und Sternchen, die zufällig verteilt sanft auf- und abglimmen. Erzeugt vom Skript unten. */
+.funkeln { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.funkeln i { position: absolute; border-radius: 50%; background: var(--cream); opacity: 0;
+  box-shadow: 0 0 6px 1px rgba(236, 223, 191, .5); animation: glimmen var(--d) ease-in-out var(--w) infinite; }
+.funkeln b { position: absolute; color: var(--cream); opacity: 0; filter: drop-shadow(0 0 4px rgba(236, 223, 191, .6));
+  animation: glimmen var(--d) ease-in-out var(--w) infinite; }
+.funkeln b svg { display: block; width: 100%; height: 100%; }
+@keyframes glimmen { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: var(--o); transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .funkeln i, .funkeln b { animation: none; opacity: calc(var(--o) * .5); } }
+</style>
 </head>
 <body>
 
@@ -71,6 +82,7 @@ h1 em { color: var(--green); }
   <span class="sparkle" style="left:60vw;top:50vh;width:16px;height:16px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
   <span class="sparkle" style="left:3vw;bottom:6vh;width:40px;height:40px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span>
 </div>
+<div class="funkeln" id="funkeln" aria-hidden="true"></div>
 
 <nav>
   <a class="logo" href="index.html" title="Home"><span class="sig"><img class="sig-text" src="bilder/signatur.png" alt="rexi"><img class="sig-stern" src="bilder/signatur-stern.png" alt=""></span></a>
@@ -122,6 +134,23 @@ h1 em { color: var(--green); }
   </div>
 </main>
 
+<script>
+// Funkeln: zufällige Punkte und ein paar Sternchen, jedes mit eigener Dauer, Verzögerung und Helligkeit
+(() => {
+  const box = document.getElementById('funkeln'); if (!box) return;
+  const STERN = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
+  const z = (a, b) => a + Math.random() * (b - a);
+  const flaeche = innerWidth * innerHeight;
+  const punkte = Math.round(Math.min(70, Math.max(25, flaeche / 26000))), sterne = Math.round(punkte / 7);
+  const setze = (el, groesse, hell) => {
+    el.style.cssText = `left:${z(1, 99)}vw;top:${z(1, 97)}vh;width:${groesse}px;height:${groesse}px;` +
+      `--d:${z(3, 8).toFixed(1)}s;--w:${(-z(0, 8)).toFixed(1)}s;--o:${hell.toFixed(2)}`;
+    box.appendChild(el);
+  };
+  for (let i = 0; i < punkte; i++) setze(document.createElement('i'), z(1.2, 2.8), z(.3, .75));
+  for (let i = 0; i < sterne; i++) { const b = document.createElement('b'); b.innerHTML = STERN; setze(b, z(7, 14), z(.35, .7)); }
+})();
+</script>
 <script src="nav.js?v=4"></script>
 </body>
 </html>
