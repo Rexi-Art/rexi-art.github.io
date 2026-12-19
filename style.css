@@ -97,3 +97,9 @@ nav .links .dd-menu a span { color: var(--green-light); margin-right: 6px; }
   nav .links { gap: 14px; font-size: 16px; } .status { display: none; }
   nav .links a { font-size: 19px; } nav .links a.aktiv { font-size: 25px; padding: 0 10px 2px; }
 }
+
+/* ---------- Unterseiten größer und breiter (seit 2026-12-19) ----------
+   Auf großen Bildschirmen wird der Inhalt etwas herangezoomt: Schrift, Karten und Breite wachsen mit, bleibt zentriert.
+   Die Startseite (.hero) passt sich schon selbst dem Fenster an und bleibt ausgenommen. Handys bleiben wie sie sind. */
+@media (min-width: 1000px) { main:not(.hero), body > footer { zoom: 1.15; } }
+@media (min-width: 1500px) { main:not(.hero), body > footer { zoom: 1.25; } }
