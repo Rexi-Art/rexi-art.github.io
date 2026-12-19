@@ -7,10 +7,16 @@ const COMMISSIONS_OFFEN = false;
 (function () {
   const css = document.createElement('style');
   css.textContent = `
-    a.status.zu, .offen-knopf.zu { animation: none !important; color: var(--cream-dim); border-color: rgba(236,223,191,.35); }
-    a.status.zu::before, .offen-knopf.zu i { animation: none !important; color: var(--cream-dim); background: var(--cream-dim); box-shadow: none; }
-    .offen-knopf.zu span { color: var(--cream-dim); }
-    .zu-hinweis { margin: 18px 0; padding: 14px 18px; border: 1.5px dashed rgba(236,223,191,.35); border-radius: 16px; color: var(--cream-dim); font-style: italic; }`;
+    /* closed = rot (open = grün aus style.css) */
+    a.status.zu, .offen-knopf.zu { animation: none !important; border-color: #e0675f; box-shadow: 0 0 12px rgba(224,103,95,.35); }
+    a.status.zu { color: #e0675f; }
+    a.status.zu:hover { background: #e0675f; color: var(--night); }
+    .offen-knopf.zu { background: rgba(224,103,95,.12); }
+    .offen-knopf.zu:hover { background: rgba(224,103,95,.28); }
+    a.status.zu::before { animation: none !important; color: #e0675f; }
+    .offen-knopf.zu i { animation: none !important; background: #e0675f; box-shadow: 0 0 8px #e0675f; }
+    .offen-knopf.zu span { color: #e0675f; }
+    .zu-hinweis { margin: 18px 0; padding: 14px 18px; border: 1.5px dashed rgba(224,103,95,.6); border-radius: 16px; color: var(--cream); font-style: italic; background: rgba(224,103,95,.08); }`;
   document.head.appendChild(css);
 
   // Originale (offen) merken, damit in beide Richtungen umgeschaltet werden kann
