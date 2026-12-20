@@ -374,8 +374,8 @@ function chibi(i) {
   var koerper = 'M-12,62 Q-18,72 -15,86 L15,86 Q18,72 12,62';
   var beine = 'M-9,86 L-10,96 M9,86 L10,96 M-10,96 q-6,0 -5,3 l8,0 M10,96 q6,0 5,3 l-8,0';
   var sw = 'M13,80 C28,82 38,68 33,58 L37,56 L31,54 C27,50 22,54 25,58 C29,64 25,72 14,75';
-  var g = p(sw, 'flaeche') + p(sw) + p(koerper, 'flaeche') + p(koerper) + p(beine) + p(ARMVAR[(i * 7 + 1) % ARMVAR.length]) +
-    '<g transform="translate(0 40) scale(.45)" style="stroke-width:3">' + kopf(C_LOOK[i % C_LOOK.length]) + '</g>';
+  /* Sticker = nur der Kopf (Nutzerwunsch 2026-12-20), mit wechselndem Ausdruck */
+  var g = '<g transform="translate(-1.5 60) scale(.62)" style="stroke-width:2.4">' + kopf(C_LOOK[i % C_LOOK.length]) + '</g>';
   return i % 2 ? '<g transform="scale(-1 1)">' + g + '</g>' : g;
 }
 /* Kopf mit Ausdruck (für Ref Sheet) */
