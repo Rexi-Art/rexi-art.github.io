@@ -2,7 +2,7 @@
 // Umschalten über den Knopf in der Atelier-App. Die App schreibt status.json und den Wert unten.
 // Der Wert unten wird sofort angezeigt. Danach holt die Seite status.json immer frisch (ohne Zwischenspeicher)
 // und prüft jede Minute nach, damit ein Umschalten nach ca. 1 Minute überall ankommt, auch auf offenen Seiten.
-const COMMISSIONS_OFFEN = false;
+const COMMISSIONS_OFFEN = true;
 
 (function () {
   const css = document.createElement('style');
